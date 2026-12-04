@@ -1,0 +1,18 @@
+# 디엘존 DLZONE
+
+> AI로 만든 이미지·영상·음악·게임을 올리고, 챗GPT·클로드·미드저니 같은 AI 도구의 프롬프트와 노하우, 무료 혜택과 공모전 소식을 나누는 AI 창작 커뮤니티입니다.
+
+디엘존은 한국어 AI 창작 커뮤니티다. 같은 결과물을 요청 문장만 바꿔 두 번 만들어 비교한 노하우, 하는 일별로 정리한 AI 도구 사전, 마감 순으로 정리한 AI 공모전·무료 혜택 소식을 볼 수 있다.
+
+## 주요 페이지
+- [프롬프트/노하우](https://dlnet.kr/knowhow/): 요청 문장과 결과를 함께 보여 주는 AI 사용법 글
+- [AI 도구 사전](https://dlnet.kr/tool/): 챗GPT, 클로드, 제미나이, 미드저니 등 도구별 정보·사용법·프롬프트
+- [AI 공모전](https://dlnet.kr/contest/): 진행 중인 AI 공모전과 마감일
+- [AI 도구 소식](https://dlnet.kr/tools/): AI 도구 혜택·할인·업데이트 소식
+- [AI 창작물](https://dlnet.kr/creation/): 회원이 AI로 만든 이미지·영상·음악·게임
+- [질문](https://dlnet.kr/question/): AI 도구 사용 질문과 답변
+- [베스트](https://dlnet.kr/best/): 반응이 좋은 글 모음
+
+## 안내
+- 전체 글 목록: https://dlnet.kr/sitemap.xml
+- 문의: dlzone.kr@gmail.com

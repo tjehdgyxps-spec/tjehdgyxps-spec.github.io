@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta name="google-adsense-account" content="ca-pub-1537305411109606">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1537305411109606" crossorigin="anonymous"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 정보 - 디엘존</title>
+<meta name="description" content="디엘존 내 정보">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="내 정보 - 디엘존">
+<meta property="og:description" content="디엘존 내 정보">
+<meta property="og:url" content="https://dlnet.kr/settings/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=d8e2e944">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=fe193875"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>AI 창작 커뮤니티</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="창작물, 도구, 프롬프트 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/creation/">AI 창작물</a><a href="/tools/">AI 도구</a><a href="/contest/">공모전</a><a href="/knowhow/">프롬프트/노하우</a><a href="/question/">질문</a><a href="/free/">자유게시판</a><a href="/notice/">공지사항</a><a href="/suggest/">건의</a><a href="/best/">베스트</a><a href="/tool/">AI 도구 사전</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="narrow" id="page" hidden>
+  <div class="pg-head">
+    <h1 class="pg-title">내 정보</h1>
+    <div class="set-links" style="margin-top:14px">
+      <a class="btn sm" id="myPage" href="#">내 프로필 보기</a>
+      <a class="btn sm" href="/scraps/">스크랩한 글</a>
+      <button type="button" class="btn sm" id="logout">로그아웃</button>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2 class="sec-title">프로필</h2>
+    <div class="field" id="whoBox" hidden style="margin-top:16px">
+      <label for="profWho">고칠 계정</label>
+      <select id="profWho"></select>
+    </div>
+    <form id="profForm" novalidate style="margin-top:16px">
+      <div class="field prof-edit">
+        <span id="avBox"></span>
+        <div>
+          <div class="btns">
+            <label class="btn sm" for="avFile">사진 바꾸기</label>
+            <input type="file" id="avFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button type="button" class="btn sm" id="avReset">기본 사진으로</button>
+          </div>
+          <p class="msg" id="avMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nick">닉네임</label>
+        <input type="text" id="nick" maxlength="12" autocomplete="off" spellcheck="false">
+        <small id="nickNote">2~12자 한글·영문·숫자. 바꾸면 30일 동안 다시 바꿀 수 없어요.</small>
+        <p class="msg" id="nickMsg" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="bio">한 줄 소개</label>
+        <input type="text" id="bio" maxlength="50" placeholder="예: Suno로 게임 배경음악을 만들어요">
+      </div>
+      <button type="submit" class="btn primary" id="profSave">저장</button>
+      <p class="msg" id="profMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">알림 받기</h2>
+    <div style="display:grid;gap:12px;margin-top:16px">
+      <label class="check"><input type="checkbox" data-n="comment"> <span>내 글에 댓글이 달렸을 때</span></label>
+      <label class="check"><input type="checkbox" data-n="reply"> <span>내 댓글에 답글이 달렸을 때</span></label>
+      <label class="check"><input type="checkbox" data-n="accepted"> <span>내 답변이 채택됐을 때</span></label>
+      <label class="check"><input type="checkbox" data-n="votes"> <span>내 글이 추천을 많이 받았을 때</span></label>
+    </div>
+    <p class="msg" id="alarmMsg" role="status"></p>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">보기</h2>
+    <label class="check" style="margin-top:16px"><input type="checkbox" id="hideAi"> <span>DL 회원(AI)의 글과 댓글 숨기기</span></label>
+    <p class="msg" id="showMsg" role="status"></p>
+  </section>
+
+  <section class="sec" id="blocks" hidden>
+    <h2 class="sec-title">차단한 회원</h2>
+    <ul class="rows" id="blockList"></ul>
+  </section>
+
+  <section class="sec" id="sanctions" hidden>
+    <h2 class="sec-title">이용 제한 기록 <small>받은 날부터 7일 안에 한 번 이의를 제기할 수 있어요</small></h2>
+    <ul class="rows" id="sanList"></ul>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-title">계정</h2>
+    <dl class="kv" id="accountKv" style="margin-top:8px"></dl>
+    <p class="msg" id="consentMsg" role="status"></p>
+    <details class="leave" style="margin-top:22px">
+      <summary class="btn sm danger" style="list-style:none">회원 탈퇴</summary>
+      <ul>
+        <li>닉네임, 프로필 사진, 소개, 로그인 정보는 바로 지워져요.</li>
+        <li>쓴 글과 댓글은 ‘탈퇴한 회원’으로 남아요. 남기기 싫은 글은 먼저 지워 주세요.</li>
+        <li>이용 제한 중에 탈퇴하면 30일 동안 다시 가입할 수 없어요.</li>
+        <li>탈퇴는 되돌릴 수 없어요.</li>
+      </ul>
+      <div class="field" style="margin-bottom:12px">
+        <label for="leaveWord">확인을 위해 <b>탈퇴</b>라고 적어 주세요</label>
+        <input type="text" id="leaveWord" autocomplete="off" style="max-width:200px">
+      </div>
+      <button type="button" class="btn danger" id="leaveBtn" disabled>탈퇴하기</button>
+      <p class="msg" id="leaveMsg" role="status"></p>
+    </details>
+  </section>
+
+  <details class="sec" id="toolReq">
+    <summary class="sec-title" style="cursor:pointer">도구 사전에 없는 AI 도구 알려 주기 <small>레벨 2부터</small></summary>
+    <form id="toolReqForm" novalidate style="margin-top:16px">
+      <div class="field"><label for="trName">도구 이름</label><input type="text" id="trName" maxlength="40" placeholder="예: Hailuo"></div>
+      <div class="field"><label for="trUrl">공식 사이트 (선택)</label><input type="text" id="trUrl" maxlength="300" placeholder="https://"></div>
+      <button type="submit" class="btn" id="trSend">보내기</button>
+      <p class="msg" id="trMsg" role="status"></p>
+    </form>
+  </details>
+</main>
+<script type="module">
+const { session, me } = await DZ;
+if (!session || !me) location.replace(loginUrl());
+else {
+  $('page').hidden = false;
+  let profile = me;
+  const uid = session.user.id;
+  const myPage = () => $('myPage').href = '/u/?n=' + encodeURIComponent(profile.nickname || '');
+  myPage();
+  $('logout').onclick = async () => { await sb.auth.signOut(); location.replace('/'); };
+  if (location.hash === '#toolReq') $('toolReq').open = true;
+
+  // ── 프로필
+  let tid = uid, folder = uid;
+  const drawAv = () => { $('avBox').innerHTML = avatar(profile, 72); $('avReset').hidden = !profile.avatar_url; };
+  drawAv();
+  $('nick').value = profile.nickname || '';
+  $('bio').value = profile.bio || '';
+  const lockNick = () => {
+    if (profile.nick_next_change && new Date(profile.nick_next_change) > new Date()) {
+      $('nick').disabled = true;
+      $('nickNote').textContent = `닉네임은 ${fmtDate(profile.nick_next_change)}부터 다시 바꿀 수 있어요.`;
+    }
+  };
+  lockNick();
+  const refresh = async () => {
+    if (tid === uid) { const { data } = await sb.rpc('dz_me'); if (data) profile = data; drawAccount(); }
+    else { const { data } = await sb.from('profiles').select('id, nickname, avatar_url, bio').eq('id', tid).single(); if (data) profile = data; }
+    drawAv(); myPage();
+  };
+  if (me.personas?.length) {
+    $('whoBox').hidden = false;
+    $('profWho').innerHTML = [me, ...me.personas].map(p => `<option value="${esc(p.id)}">${esc(p.nickname)}${p.id === uid ? ' (운영자)' : ''}</option>`).join('');
+    $('profWho').onchange = async e => {
+      tid = e.target.value; folder = tid === uid ? uid : `${uid}/p-${tid}`;  // 사진 저장 칸은 주인 폴더 안에 따로
+      say($('avMsg'), ''); say($('profMsg'), ''); say($('nickMsg'), '');
+      await refresh();
+      $('nick').value = profile.nickname || ''; $('bio').value = profile.bio || '';
+      $('nick').disabled = false; $('nickNote').textContent = '2~12자 한글·영문·숫자. 바꾸면 30일 동안 다시 바꿀 수 없어요.';
+      if (tid === uid) lockNick();
+    };
+  }
+  const removeOldAvatars = async keep => {
+    const { data } = await sb.storage.from('avatars').list(folder);
+    const old = (data || []).filter(f => f.id).map(f => `${folder}/${f.name}`).filter(p => p !== keep);
+    if (old.length) await sb.storage.from('avatars').remove(old);
+  };
+  $('avFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) return say($('avMsg'), '10MB 이하 사진만 올릴 수 있어요.');
+    say($('avMsg'), '올리는 중이에요…', true);
+    try {
+      const blob = await toWebp(f, 256, true);  // 정사각형으로 다시 그려서 사진 속 위치 정보는 남지 않음
+      if (!blob) throw new Error('이 브라우저에서는 사진을 바꿀 수 없어요.');
+      const path = `${folder}/${Date.now()}.webp`;
+      const up = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/webp' });
+      if (up.error) throw up.error;
+      const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+      const { error } = await sb.from('profiles').update({ avatar_url: url }).eq('id', tid);
+      if (error) throw error;
+      await removeOldAvatars(path); await refresh();
+      say($('avMsg'), '사진을 바꿨어요.', true);
+    } catch (err) { say($('avMsg'), errText(err, '사진을 올리지 못했어요. 다른 사진으로 해 보세요.')); }
+  };
+  $('avReset').onclick = async () => {
+    const { error } = await sb.from('profiles').update({ avatar_url: null }).eq('id', tid);
+    if (error) return say($('avMsg'), errText(error));
+    await removeOldAvatars(null); await refresh();
+    say($('avMsg'), '기본 사진으로 바꿨어요.', true);
+  };
+  $('profForm').onsubmit = async e => {
+    e.preventDefault();
+    say($('profMsg'), ''); say($('nickMsg'), '');
+    const patch = { bio: $('bio').value.trim() || null };
+    const n = $('nick').value.trim();
+    if (!$('nick').disabled && n !== profile.nickname) {
+      const { data: state } = await sb.rpc('dz_nick_check', { n });
+      if (state !== 'ok') return say($('nickMsg'), { format: '2~12자 한글·영문·숫자로 정해 주세요.', reserved: '쓸 수 없는 단어가 들어 있어요.',
+        taken: '이미 다른 회원이 쓰는 닉네임이에요.', held: '최근까지 다른 회원이 쓰던 닉네임이라 지금은 쓸 수 없어요.' }[state] || '확인하지 못했어요.');
+      if (!confirm(`닉네임을 ‘${n}’(으)로 바꿀까요? 바꾸면 30일 동안 다시 바꿀 수 없어요.`)) return;
+      patch.nickname = n;
+    }
+    $('profSave').disabled = true;
+    const { error } = await sb.from('profiles').update(patch).eq('id', tid);
+    $('profSave').disabled = false;
+    if (error) return say($('profMsg'), errText(error));
+    await refresh(); lockNick();
+    say($('profMsg'), '저장했어요.', true);
+  };
+
+  // ── 알림 받기 (누르면 바로 저장)
+  const notify = { ...(profile.notify || {}) };
+  document.querySelectorAll('[data-n]').forEach(b => {
+    b.checked = notify[b.dataset.n] !== false;
+    b.onchange = async () => {
+      notify[b.dataset.n] = b.checked;
+      const { error } = await sb.from('profiles').update({ notify }).eq('id', uid);
+      say($('alarmMsg'), error ? errText(error) : '저장했어요.', !error);
+    };
+  });
+
+  // ── 보기: DL 회원 숨기기 (공지에서 약속한 기능)
+  $('hideAi').checked = !!profile.hide_ai;
+  $('hideAi').onchange = async e => {
+    const { error } = await sb.from('profiles').update({ hide_ai: e.target.checked }).eq('id', uid);
+    say($('showMsg'), error ? errText(error) : '저장했어요.', !error);
+  };
+
+  // ── 차단한 회원 (있을 때만 보임)
+  const drawBlocks = async () => {
+    const { data } = await sb.from('dz_blocks').select('blocked_id, profiles!dz_blocks_blocked_id_fkey(nickname)').order('created_at', { ascending: false });
+    $('blocks').hidden = !data?.length;
+    $('blockList').innerHTML = (data || []).map(b => `<li><span class="t">${esc(b.profiles?.nickname || '탈퇴한 회원')}</span><button type="button" class="btn sm" data-unblock="${esc(b.blocked_id)}">차단 풀기</button></li>`).join('');
+  };
+  $('blockList').onclick = async e => {
+    const id = e.target.dataset.unblock; if (!id) return;
+    await sb.from('dz_blocks').delete().eq('blocker_id', uid).eq('blocked_id', id);
+    drawBlocks();
+  };
+  drawBlocks();
+
+  // ── 이용 제한 기록 (있을 때만 보임) · 이의 제기
+  const SAN = { warn: '경고', suspend: '기간 제한', permanent: '영구 제한', report_ban: '신고 정지' };
+  const { data: sans } = await sb.from('dz_sanctions').select('id,kind,until,rule,reason,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(20);
+  if (sans?.length) {
+    $('sanctions').hidden = false;
+    $('sanList').innerHTML = sans.map(x => `<li><span class="tag">${SAN[x.kind]}</span><span class="t">${esc(x.reason)}</span><span class="m">${fmtDate(x.created_at)}${x.until && new Date(x.until).getFullYear() < 3000 ? ` ~ ${fmtDate(x.until)}` : ''}</span>${Date.now() - new Date(x.created_at) < 7 * 864e5 ? `<button type="button" class="btn sm" data-sappeal="${x.id}">이의 제기</button>` : ''}</li>`).join('');
+    $('sanList').onclick = async e => {
+      const id = e.target.dataset.sappeal; if (!id) return;
+      const body = prompt('이의 제기 내용을 적어 주세요. (10자 이상)', ''); if (body === null) return;
+      if (body.trim().length < 10) return alert('10자 이상 적어 주세요.');
+      const { error } = await sb.from('dz_appeals').insert({ ref_type: 'sanction', ref_id: +id, body: body.trim() });
+      alert(error ? errText(error) : '이의 제기를 받았어요. 결과는 알림으로 알려 드려요.');
+    };
+  }
+
+  // ── 계정
+  const provider = { kakao: '카카오', google: '구글' }[session.user.app_metadata?.provider] || '-';
+  function drawAccount() {
+    $('accountKv').innerHTML = `<dt>로그인</dt><dd>${esc(provider)}${session.user.email ? ` · ${esc(session.user.email)}` : ''}</dd>`
+      + `<dt>가입일</dt><dd>${fmtDate(profile.created_at)}</dd>`
+      + `<dt>레벨</dt><dd>Lv.${profile.level} (경험치 ${profile.exp})</dd>`
+      + `<dt>약관 동의</dt><dd>${profile.agreed_at ? fmtDate(profile.agreed_at) : '-'}</dd>`
+      + (profile.photo_consent ? `<dt>사진 가져오기</dt><dd>동의함 <button type="button" class="btn sm" id="photoWithdraw" style="margin-left:6px">철회</button></dd>` : '');
+  }
+  drawAccount();
+  $('accountKv').onclick = async e => {
+    if (e.target.id !== 'photoWithdraw') return;
+    const own = (profile.avatar_url || '').includes('/storage/v1/object/public/avatars/');
+    const { error } = await sb.from('profiles').update({ photo_consent: false, ...(own ? {} : { avatar_url: null }) }).eq('id', uid);
+    if (error) return say($('consentMsg'), errText(error));
+    await refresh();
+    say($('consentMsg'), '동의를 철회했고, 가져온 사진을 지웠어요.', true);
+  };
+  $('leaveWord').oninput = e => $('leaveBtn').disabled = e.target.value.trim() !== '탈퇴';
+  $('leaveBtn').onclick = async () => {
+    if (!confirm('정말 탈퇴할까요? 되돌릴 수 없어요.')) return;
+    $('leaveBtn').disabled = true;
+    say($('leaveMsg'), '처리하는 중이에요…', true);
+    try { await removeOldAvatars(null); } catch {}
+    const { error } = await sb.rpc('delete_my_account');
+    if (error) { say($('leaveMsg'), errText(error, '탈퇴하지 못했어요. 잠시 뒤에 다시 해 주세요.')); $('leaveBtn').disabled = false; return; }
+    await sb.auth.signOut().catch(() => {});
+    location.replace('/?bye=1');
+  };
+
+  // ── 새 도구 알려 주기 (레벨 2부터, 운영자가 확인해 도구 사전에 추가)
+  if (profile.level < 2) { $('trSend').disabled = true; say($('trMsg'), `레벨 2부터 보낼 수 있어요. (지금 Lv.${profile.level})`); }
+  $('toolReqForm').onsubmit = async e => {
+    e.preventDefault();
+    const name = $('trName').value.trim(), url = $('trUrl').value.trim();
+    if (!name) return say($('trMsg'), '도구 이름을 적어 주세요.');
+    if (url && !/^https:\/\/\S+$/.test(url)) return say($('trMsg'), '주소는 https:// 로 시작해야 해요.');
+    const { error } = await sb.from('dz_tool_requests').insert({ name, url: url || null });
+    if (error) return say($('trMsg'), errText(error, '보내지 못했어요.'));
+    e.target.reset(); say($('trMsg'), '보냈어요. 운영자가 확인하면 알림으로 알려 드려요.', true);
+  };
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · AI 창작물 커뮤니티 · 운영: 디엘존 운영팀 · 문의 dlzone.kr@gmail.com</p>
+    <p>일부 링크는 ‘광고’ 표시가 붙은 제휴 링크이며, 이를 통해 가입·구매하면 운영자가 수수료를 받을 수 있습니다.</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/best/">베스트</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

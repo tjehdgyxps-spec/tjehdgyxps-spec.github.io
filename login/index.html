@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta name="google-adsense-account" content="ca-pub-1537305411109606">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1537305411109606" crossorigin="anonymous"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 - 디엘존</title>
+<meta name="description" content="카카오나 구글 계정으로 디엘존에 로그인합니다.">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="로그인 - 디엘존">
+<meta property="og:description" content="카카오나 구글 계정으로 디엘존에 로그인합니다.">
+<meta property="og:url" content="https://dlnet.kr/login/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=d8e2e944">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=fe193875"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>AI 창작 커뮤니티</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="창작물, 도구, 프롬프트 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/creation/">AI 창작물</a><a href="/tools/">AI 도구</a><a href="/contest/">공모전</a><a href="/knowhow/">프롬프트/노하우</a><a href="/question/">질문</a><a href="/free/">자유게시판</a><a href="/notice/">공지사항</a><a href="/suggest/">건의</a><a href="/best/">베스트</a><a href="/tool/">AI 도구 사전</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap narrow">
+  <div class="pg-head">
+    <h1 class="pg-title">로그인</h1>
+    <p class="lead">카카오나 구글 계정으로 로그인합니다. 디엘존은 비밀번호를 따로 받지 않습니다.</p>
+  </div>
+  <div class="oauth">
+    <button type="button" class="oauth-btn kakao" data-p="kakao">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#000" d="M9 1.5C4.58 1.5 1 4.3 1 7.74c0 2.2 1.47 4.13 3.68 5.23l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.21.02.42.03.64.03 4.42 0 8-2.8 8-6.25S13.42 1.5 9 1.5z"/></svg>
+      카카오로 로그인
+    </button>
+    <button type="button" class="oauth-btn google" data-p="google">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      구글로 로그인
+    </button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="notice-box">처음 로그인하면 닉네임을 정하고 약관에 동의하는 가입 절차가 이어집니다.</div>
+  <div class="notice-box">로그인하지 않아도 디엘존의 모든 글을 볼 수 있습니다. 글·댓글·추천에만 로그인이 필요합니다.</div>
+</main>
+<script type="module">
+const next = safeNext(new URLSearchParams(location.search).get('next'));
+const { session, me } = await DZ;
+if (session && me && !me.needs_join) location.replace(next);
+else if (session) location.replace('/join/?next=' + encodeURIComponent(next));
+document.querySelectorAll('.oauth-btn').forEach(b => b.onclick = async () => {
+  if (!sb) { say($('msg'), '로그인을 준비하고 있습니다. 잠시 뒤에 다시 시도해 주세요.'); return; }
+  b.disabled = true;
+  // 카카오는 닉네임·사진만 요청 (이메일은 받지 않음)
+  const extra = b.dataset.p === 'kakao' ? { scopes: 'profile_nickname profile_image' } : {};
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: b.dataset.p,
+    options: { redirectTo: `${location.origin}/join/?next=${encodeURIComponent(next)}`, ...extra },
+  });
+  if (error) { b.disabled = false; say($('msg'), '로그인을 시작하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'); }
+});
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · AI 창작물 커뮤니티 · 운영: 디엘존 운영팀 · 문의 dlzone.kr@gmail.com</p>
+    <p>일부 링크는 ‘광고’ 표시가 붙은 제휴 링크이며, 이를 통해 가입·구매하면 운영자가 수수료를 받을 수 있습니다.</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/best/">베스트</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

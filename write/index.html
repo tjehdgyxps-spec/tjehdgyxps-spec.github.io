@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta name="google-adsense-account" content="ca-pub-1537305411109606">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1537305411109606" crossorigin="anonymous"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글쓰기 - 디엘존</title>
+<meta name="description" content="디엘존 글쓰기">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="글쓰기 - 디엘존">
+<meta property="og:description" content="디엘존 글쓰기">
+<meta property="og:url" content="https://dlnet.kr/write/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=d8e2e944">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=fe193875"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>AI 창작 커뮤니티</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="창작물, 도구, 프롬프트 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/creation/">AI 창작물</a><a href="/tools/">AI 도구</a><a href="/contest/">공모전</a><a href="/knowhow/">프롬프트/노하우</a><a href="/question/">질문</a><a href="/free/">자유게시판</a><a href="/notice/">공지사항</a><a href="/suggest/">건의</a><a href="/best/">베스트</a><a href="/tool/">AI 도구 사전</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap write" id="page" hidden>
+  <div class="pg-head">
+    <h1 class="pg-title" id="pgTitle">글쓰기</h1>
+    <p class="lead" id="pgLead">게시판을 고르면 그 게시판에 맞는 양식이 열립니다. <a href="/policy/#o2">어디에 쓰나요?</a></p>
+  </div>
+
+  <div class="boards" role="tablist" aria-label="게시판" id="boards">
+    <button type="button" role="tab" data-b="creation">AI 창작물</button>
+    <button type="button" role="tab" data-b="tool">AI 도구</button>
+    <button type="button" role="tab" data-b="knowhow">프롬프트/노하우</button>
+    <button type="button" role="tab" data-b="question">질문</button>
+    <button type="button" role="tab" data-b="free">자유게시판</button>
+    <button type="button" role="tab" data-b="suggest">건의</button>
+    <button type="button" role="tab" data-b="notice" hidden id="noticeTab">공지사항</button>
+  </div>
+  <p class="board-help" id="boardHelp"></p>
+
+  <div class="notice-box draft" id="draftBar" hidden>
+    임시 저장된 글이 있습니다. <button type="button" class="btn sm" id="draftLoad">불러오기</button> <button type="button" class="btn sm" id="draftDrop">지우기</button>
+  </div>
+  <p class="notice-box" id="lockedNote" hidden>답변이 채택된 질문이라 본문은 고칠 수 없고, 덧붙이는 내용만 쓸 수 있습니다.</p>
+
+  <form id="form" novalidate>
+    <!-- 유형 -->
+    <div class="field" data-when="board=tool,knowhow,free" data-locked-hide>
+      <span class="label"><span data-when="board=tool,knowhow">유형</span><span data-when="board=free">말머리</span> <em class="need">필수</em></span>
+      <div class="choice" id="ptypes">
+        <label data-when="board=tool"><input type="radio" name="ptype" value="news"><span>소식</span></label>
+        <label data-when="board=tool"><input type="radio" name="ptype" value="review"><span>리뷰</span></label>
+        <label data-when="board=knowhow"><input type="radio" name="ptype" value="prompt"><span>프롬프트</span></label>
+        <label data-when="board=knowhow"><input type="radio" name="ptype" value="tip"><span>팁</span></label>
+        <label data-when="board=knowhow"><input type="radio" name="ptype" value="making"><span>제작기</span></label>
+        <label data-when="board=knowhow"><input type="radio" name="ptype" value="caution"><span>주의</span></label>
+        <label data-when="board=free"><input type="radio" name="ptype" value="chat"><span>잡담</span></label>
+        <label data-when="board=free"><input type="radio" name="ptype" value="info"><span>정보</span></label>
+        <label data-when="board=free"><input type="radio" name="ptype" value="after"><span>후기</span></label>
+        <label data-when="board=free"><input type="radio" name="ptype" value="collab"><span>협업·구인</span></label>
+        <label data-when="board=free"><input type="radio" name="ptype" value="worry"><span>고민</span></label>
+      </div>
+    </div>
+
+    <!-- 종류 -->
+    <div class="field" data-when="board=creation,knowhow,question" data-locked-hide>
+      <span class="label">종류 <em class="need">필수</em> <small class="inline" data-when="board=creation">무엇을 만들었나요?</small><small class="inline" data-when="board=knowhow,question">어떤 걸 만드는 이야기인가요?</small></span>
+      <div class="choice">
+        <label><input type="radio" name="kind" value="game"><span>게임</span></label>
+        <label><input type="radio" name="kind" value="webapp"><span>웹/앱 서비스</span></label>
+        <label><input type="radio" name="kind" value="software"><span>소프트웨어/자동화</span></label>
+        <label><input type="radio" name="kind" value="image"><span>이미지/디자인</span></label>
+        <label><input type="radio" name="kind" value="video"><span>영상</span></label>
+        <label><input type="radio" name="kind" value="audio"><span>음악/오디오</span></label>
+        <label><input type="radio" name="kind" value="text"><span>글</span></label>
+        <label><input type="radio" name="kind" value="etc"><span>기타</span></label>
+        <label data-when="board=knowhow,question"><input type="radio" name="kind" value="common"><span>공통</span></label>
+      </div>
+    </div>
+
+    <!-- 도구 (AI 도구 게시판) -->
+    <div class="field" data-when="board=tool" data-locked-hide>
+      <label for="mainToolQ">도구 <em class="need">필수</em></label>
+      <div class="picker" data-picker="main"><input type="text" id="mainToolQ" class="input" placeholder="도구 이름 (예: Suno, 미드저니)" autocomplete="off"><ul class="pick-list" hidden></ul></div>
+      <div class="tags" id="mainToolTags"></div>
+    </div>
+
+    <!-- 상태 -->
+    <div class="field" data-when="board=creation" data-locked-hide>
+      <span class="label">상태 <em class="need">필수</em></span>
+      <div class="choice">
+        <label><input type="radio" name="status" value="done"><span>완성</span></label>
+        <label><input type="radio" name="status" value="wip"><span>개발중</span></label>
+      </div>
+    </div>
+
+    <div class="field" data-locked-hide>
+      <label for="title">제목 <em class="need">필수</em></label>
+      <input type="text" id="title" maxlength="80" autocomplete="off">
+      <small class="count"><span data-count="title">0</span>/80</small>
+    </div>
+
+    <div class="field" data-when="board=creation" data-locked-hide>
+      <label for="summary">한 줄 소개 <em class="need">필수</em></label>
+      <input type="text" id="summary" maxlength="60" autocomplete="off" placeholder="예: 고양이를 피해 생선을 모으는 30초 웹게임">
+      <small class="count"><span data-count="summary">0</span>/60</small>
+    </div>
+
+    <!-- 창작물: 종류별 -->
+    <div class="field" data-when="board=creation&kind=game,webapp,software" data-locked-hide>
+      <label for="f_try_url">써 보기 링크 <em class="need">필수</em></label>
+      <input type="text" id="f_try_url" data-f="try_url" inputmode="url" placeholder="https://">
+      <small>실행 파일은 직접 올릴 수 없습니다. 웹 주소, GitHub, itch.io 같은 링크를 넣어 주세요.</small>
+    </div>
+    <div class="field" data-when="board=creation&kind=game,webapp,software" data-locked-hide>
+      <span class="label">실행 환경 <em class="need">필수</em></span>
+      <div class="choice multi" id="platforms">
+        <label><input type="checkbox" value="web"><span>웹</span></label>
+        <label><input type="checkbox" value="windows"><span>Windows</span></label>
+        <label><input type="checkbox" value="mac"><span>Mac</span></label>
+        <label><input type="checkbox" value="android"><span>Android</span></label>
+        <label><input type="checkbox" value="ios"><span>iOS</span></label>
+      </div>
+    </div>
+    <div class="field" data-when="board=creation&kind=game,webapp,software" data-locked-hide>
+      <span class="label">가격 <em class="need">필수</em></span>
+      <div class="choice">
+        <label><input type="radio" name="price" value="free"><span>무료</span></label>
+        <label><input type="radio" name="price" value="partial"><span>일부 유료</span></label>
+        <label><input type="radio" name="price" value="paid"><span>유료</span></label>
+      </div>
+      <small>결제를 하거나 결제로 이어지는 부분이 있으면 ‘일부 유료’나 ‘유료’를 골라야 합니다.</small>
+    </div>
+    <div class="field" data-when="board=creation&kind=video" data-locked-hide>
+      <label for="f_video_url">영상 링크 <em class="need">필수</em></label>
+      <input type="text" id="f_video_url" data-f="video_url" inputmode="url" placeholder="유튜브 또는 구글 드라이브 영상 링크">
+      <small>영상 파일은 디엘존에 직접 올릴 수 없어요. 유튜브에 올리거나 구글 드라이브에 올린 뒤 링크를 넣어 주세요. 둘 다 글 안에서 바로 재생돼요.</small>
+    </div>
+    <div class="field" data-when="board=creation&kind=audio" data-locked-hide>
+      <label for="f_listen_url">듣기 링크 <em class="need">필수</em></label>
+      <input type="text" id="f_listen_url" data-f="listen_url" inputmode="url" placeholder="유튜브, Suno 공유 링크 등">
+    </div>
+    <div class="field" data-when="board=creation&kind=text" data-locked-hide>
+      <label for="f_read_url">읽기 링크 <small class="inline">본문에 글을 다 적었다면 비워 두세요</small></label>
+      <input type="text" id="f_read_url" data-f="read_url" inputmode="url" placeholder="https://">
+    </div>
+    <div class="field" data-when="board=creation&kind=etc" data-locked-hide>
+      <label for="f_link_url">결과물 링크 <small class="inline">이미지를 올렸다면 비워도 됩니다</small></label>
+      <input type="text" id="f_link_url" data-f="link_url" inputmode="url" placeholder="https://">
+    </div>
+
+    <!-- AI 도구: 소식 · 리뷰 -->
+    <div class="field" data-when="board=tool&ptype=news" data-locked-hide>
+      <label for="f_source_url">출처 링크 <em class="need">필수</em></label>
+      <input type="text" id="f_source_url" data-f="source_url" inputmode="url" placeholder="공식 발표나 기사 주소">
+      <small>출처 없는 소문은 올릴 수 없습니다. 기사를 그대로 옮기지 말고 요약해 주세요.</small>
+    </div>
+    <div class="grid2" data-when="board=tool&ptype=review" data-locked-hide>
+      <div class="field"><label for="f_used_period">써 본 기간 <em class="need">필수</em></label><input type="text" id="f_used_period" data-f="used_period" maxlength="40" placeholder="예: 3개월"></div>
+      <div class="field"><label for="f_pricing">요금 <em class="need">필수</em></label><input type="text" id="f_pricing" data-f="pricing" maxlength="40" placeholder="예: 무료 / 월 10달러"></div>
+    </div>
+    <div class="grid2" data-when="board=tool&ptype=review" data-locked-hide>
+      <div class="field"><label for="f_pros">장점 <em class="need">필수</em></label><textarea id="f_pros" data-f="pros" rows="3" maxlength="1000"></textarea></div>
+      <div class="field"><label for="f_cons">단점 <em class="need">필수</em></label><textarea id="f_cons" data-f="cons" rows="3" maxlength="1000"></textarea></div>
+    </div>
+    <p class="notice-box" data-when="board=tool&ptype=review" data-locked-hide style="margin:-6px 0 22px">협찬이나 대가를 받고 쓴 리뷰라면 제목 앞에 <b>[광고]</b> 또는 <b>[협찬]</b>을 붙여 주세요.</p>
+
+    <!-- 노하우: 프롬프트 · 제작기 -->
+    <div class="field" data-when="board=knowhow&ptype=prompt" data-locked-hide>
+      <label for="f_model">사용한 도구·모델 <em class="need">필수</em></label>
+      <input type="text" id="f_model" data-f="model" maxlength="60" placeholder="예: Midjourney v7, Claude Opus">
+    </div>
+    <div class="field" data-when="board=knowhow&ptype=prompt" data-locked-hide>
+      <label for="f_prompt">프롬프트 원문 <em class="need">필수</em></label>
+      <textarea id="f_prompt" data-f="prompt" class="mono" rows="7" maxlength="8000"></textarea>
+    </div>
+    <div class="field" data-when="board=knowhow&ptype=making" data-locked-hide>
+      <label for="related">연결할 작품 <small class="inline">선택 · 내가 올린 AI 창작물</small></label>
+      <select id="related" class="input"><option value="">연결하지 않음</option></select>
+    </div>
+
+    <!-- 본문 -->
+    <div class="field" data-locked-hide>
+      <label for="body" id="bodyLabel">본문</label>
+      <div class="editor">
+        <div class="ed-bar" role="toolbar" aria-label="본문 꾸미기">
+          <button type="button" class="ed-photo" id="edPhoto" title="지금 글 쓰던 자리에 사진 넣기">사진</button>
+          <button type="button" data-md="bold" title="굵게"><b>B</b></button>
+          <button type="button" data-md="link" title="링크">링크</button>
+          <button type="button" data-md="list" title="목록">목록</button>
+          <button type="button" data-md="quote" title="인용">인용</button>
+          <button type="button" data-md="code" title="코드 블록">코드</button>
+          <button type="button" class="ed-prev" id="prevBtn" aria-pressed="false">미리보기</button>
+        </div>
+        <div class="ed-blocks" id="blocks"></div>
+        <textarea id="body" maxlength="20000" hidden></textarea>
+        <input type="file" id="edFile" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+        <div class="post-body ed-preview" id="preview" hidden></div>
+      </div>
+      <small class="count"><span class="ed-tip">읽기 좋은 양: 사진 한 장마다 글 2~4문장. 글만 길게 이어지면 잘 안 읽혀요.</span> <span data-count="body">0</span>/20000</small>
+    </div>
+
+    <!-- 덧붙임 (채택된 질문) -->
+    <div class="field" id="addendumBox" hidden>
+      <label for="addendum">덧붙이는 내용</label>
+      <textarea id="addendum" rows="6" maxlength="3000"></textarea>
+    </div>
+
+    <!-- 이미지 -->
+    <div class="field" data-when="board=creation,tool,knowhow,question,free,notice" data-locked-hide>
+      <span class="label" id="imgLabel">이미지</span>
+      <div class="uploader" id="drop">
+        <div class="thumbs" id="thumbs"></div>
+        <label class="up-btn" for="imgFile"><span>이미지 추가</span><small id="imgLimit"></small></label>
+        <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+      </div>
+      <p class="cover-help" id="coverHelp" hidden><b>대표사진 고르기:</b> 메인과 목록에 보일 사진이에요. 다른 사진 아래 <b>‘대표사진으로’</b>를 누르면 바뀌어요.</p>
+      <p class="cover-help" id="putHelp" hidden><b>글 사이에 넣기:</b> 여기 올린 사진은 글 위쪽에 모여서 나와요. 글 중간에 넣고 싶으면 사진 위 <b>‘본문에 넣기’</b>를 누르세요. 본문 칸의 <b>‘사진’</b> 버튼으로 올리면 처음부터 글 사이에 들어가요.</p>
+      <small>한 글에 30장까지, 한 장에 20MB 이하. 올리면 1600px로 줄여 저장하고 사진 속 위치 정보는 지워요. 끌어다 놓거나 붙여 넣어도 돼요.</small>
+      <p class="msg" id="imgMsg" role="status"></p>
+    </div>
+
+    <!-- 원본 파일: 서버 대신 구글 드라이브 -->
+    <div class="field" data-when="board=creation" data-locked-hide>
+      <label for="f_original_url">원본 파일 <small class="inline">선택 · 구글 드라이브 링크</small></label>
+      <input type="text" id="f_original_url" data-f="original_url" inputmode="url" placeholder="https://drive.google.com/…">
+      <small>고화질 원본, 긴 영상, 프로젝트 파일은 구글 드라이브에 올리고 공유를 ‘링크가 있는 모든 사용자’로 바꾼 뒤 링크를 붙여 주세요. 글에 ‘원본 받기’ 버튼이 생겨요.</small>
+    </div>
+
+    <!-- 사용한 도구 -->
+    <div class="field" data-when="board=creation,knowhow,question" data-locked-hide>
+      <label for="toolQ">사용한 도구 <em class="need" data-when="board=creation">필수</em><small class="inline">최대 5개</small></label>
+      <div class="picker" data-picker="tags"><input type="text" id="toolQ" class="input" placeholder="도구 이름 (예: ChatGPT, Cursor, 수노)" autocomplete="off"><ul class="pick-list" hidden></ul></div>
+      <div class="tags" id="toolTags"></div>
+    </div>
+
+    <!-- 창작물: 선택 정보 -->
+    <details class="more" data-when="board=creation" data-locked-hide>
+      <summary>더 적기 (선택): 제작 기간, 비용, 프롬프트, 소스 코드</summary>
+      <div class="grid2">
+        <div class="field"><label for="f_period">제작 기간</label><input type="text" id="f_period" data-f="period" maxlength="40" placeholder="예: 3일"></div>
+        <div class="field"><label for="f_cost">든 비용</label><input type="text" id="f_cost" data-f="cost" maxlength="40" placeholder="예: 0원 / 월 구독 2만 원"></div>
+      </div>
+      <div class="field"><label for="f_cprompt">사용한 프롬프트</label><textarea id="f_cprompt" data-f="prompt" class="mono" rows="5" maxlength="8000"></textarea></div>
+      <div class="field"><label for="f_code_url">소스 코드 링크</label><input type="text" id="f_code_url" data-f="code_url" inputmode="url" placeholder="https://github.com/…"></div>
+      <label class="check"><input type="checkbox" id="f_open_source" data-f="open_source"> <span>오픈소스입니다</span></label>
+    </details>
+
+    <div class="field confirm" data-when="board=creation" data-locked-hide>
+      <label class="check"><input type="checkbox" id="feedback"> <span>피드백을 환영합니다 <small class="inline">(글에 ‘피드백 환영’ 표시가 붙습니다)</small></span></label>
+      <label class="check"><input type="checkbox" id="f_confirm_original" data-f="confirm_original"> <span><em class="need">필수</em> 직접 만든 것이며, 다른 사람의 저작물·얼굴·목소리를 허락 없이 쓰지 않았습니다.</span></label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn danger" id="delBtn" hidden>삭제</button>
+      <span class="spacer"></span>
+      <a class="btn" id="cancelBtn" href="/">취소</a>
+      <button type="submit" class="btn primary lg" id="submitBtn">등록</button>
+    </div>
+    <p class="msg" id="msg" role="status" style="text-align:right"></p>
+  </form>
+
+  <!-- 사진 편집 (돌리기 · 뒤집기 · 자르기) -->
+  <dialog class="img-ed" id="imgEd" aria-label="사진 편집">
+    <div class="ie-bar">
+      <button type="button" data-ie="left">↺ 왼쪽으로</button>
+      <button type="button" data-ie="right">↻ 오른쪽으로</button>
+      <button type="button" data-ie="flip">⇋ 좌우 뒤집기</button>
+      <span class="ie-sep"></span>
+      <span class="ie-l">자르기</span>
+      <button type="button" data-ratio="0" aria-pressed="true">자유</button>
+      <button type="button" data-ratio="1">1:1</button>
+      <button type="button" data-ratio="1.3333">4:3</button>
+      <button type="button" data-ratio="1.7778">16:9</button>
+      <button type="button" data-ie="reset">원래대로</button>
+    </div>
+    <div class="ie-stage"><canvas id="ieCanvas"></canvas></div>
+    <p class="ie-help">사진 위를 끌어서 남길 부분을 고르세요. 고른 칸은 끌어서 옮길 수 있어요.</p>
+    <div class="ie-foot"><p class="msg" id="ieMsg" role="status"></p><button type="button" class="btn" id="ieCancel">취소</button><button type="button" class="btn primary" id="ieSave">적용</button></div>
+  </dialog>
+</main>
+<script type="module">
+const qs = new URLSearchParams(location.search);
+const editId = qs.get('id');
+const { session, me } = await DZ;
+if (!session || !me) location.replace(loginUrl());
+else if (!me.can_write) {
+  document.querySelector('main').outerHTML = '<main class="wrap narrow"><div class="pg-head"><h1 class="pg-title">글쓰기</h1></div><p class="notice-box">지금은 글을 쓸 수 없습니다. 이용 제한 중이거나 가입 절차가 끝나지 않았습니다. 알림에서 이유를 확인해 주세요.</p></main>';
+} else {
+  const form = $('form');
+  const HELP = {
+    creation: 'AI로 직접 만든 결과물을 올립니다. 그 작품의 프롬프트는 이 글 안에 적어 주세요.',
+    tool: '도구가 주인공인 글입니다. 소식은 출처가 있어야 하고, 리뷰는 직접 써 본 것만 올립니다.',
+    knowhow: '다른 사람이 따라 하거나 피할 수 있는 지식을 나눕니다.',
+    question: '답이 필요한 글입니다. 시도해 본 것과 오류 메시지를 함께 적으면 답을 빨리 받을 수 있습니다.',
+    suggest: '디엘존에 바라는 점을 적어 주세요. 문제가 있는 글은 그 글의 신고 버튼을 써 주세요.',
+    free: 'AI 이야기라면 무엇이든 좋아요. 잡담, 정보, 후기, 같이 만들 사람 찾기, 고민 상담까지요.',
+    notice: '운영자만 쓸 수 있습니다.',
+  };
+  const BODY_HINT = {
+    creation: '무엇인지 → 왜 만들었는지 → 어떻게 쓰는지 순서로 적어 보세요.',
+    news: '무엇이 나왔거나 바뀌었는지, 누구에게 어떤 의미인지 요약해 주세요.',
+    review: '어떤 작업에 써 봤는지, 어떤 결과가 나왔는지 적어 주세요.',
+    prompt: '이 프롬프트로 무엇을 얻었는지, 어디를 바꿔 쓰면 되는지 적어 주세요.',
+    tip: '어떤 상황에서 → 어떻게 했더니 → 어떤 결과가 나왔는지 적어 주세요.',
+    making: '목표 → 과정 → 막힌 점 → 다음에 다르게 할 것 순서로 적어 보세요.',
+    caution: '겪은 일 → 원인 → 피하는 법 순서로 적어 주세요.',
+    question: '무엇을 하려고 했는지, 무엇을 해 봤는지, 어떤 오류가 났는지 적어 주세요. 오류 메시지는 ‘코드’ 버튼으로 감싸면 읽기 좋습니다.',
+    suggest: '무엇이 불편한지, 어떻게 바뀌면 좋을지 적어 주세요.',
+    free: '편하게 적어 주세요.',
+    collab: '무엇을 만들려는지, 어떤 사람을 찾는지, 연락 방법(디엘존 댓글 등)을 적어 주세요.',
+    notice: '공지 내용',
+  };
+  const state = { board: ['creation', 'tool', 'knowhow', 'question', 'free', 'suggest', 'notice'].includes(qs.get('board')) ? qs.get('board') : 'creation',
+                  imgs: [], tools: [], mainTool: null, post: null, locked: false };
+  if (me.role === 'admin') $('noticeTab').hidden = false;
+  const radio = n => form.querySelector(`input[name=${n}]:checked`)?.value || null;
+  const setRadio = (n, v) => form.querySelectorAll(`input[name=${n}]`).forEach(r => r.checked = r.value === v);
+
+  // ── 보이고 숨기기: data-when="board=a,b&kind=c"
+  const match = cond => cond.split('&').every(part => {
+    const [k, vals] = part.split('=');
+    const cur = k === 'board' ? state.board : radio(k);
+    return vals.split(',').includes(cur);
+  });
+  const refresh = () => {
+    document.querySelectorAll('#boards [data-b]').forEach(b => b.setAttribute('aria-selected', b.dataset.b === state.board));
+    $('boardHelp').textContent = HELP[state.board];
+    form.querySelectorAll('[data-when]').forEach(el => {
+      const show = match(el.dataset.when) && !(state.locked && el.hasAttribute('data-locked-hide'));
+      el.hidden = !show;
+      if (!show && el.matches('label')) { const i = el.querySelector('input'); if (i?.checked) i.checked = false; }
+    });
+    const p = radio('ptype');
+    const hint = BODY_HINT[state.board === 'tool' || state.board === 'knowhow' ? (p || state.board) : state.board === 'free' && p === 'collab' ? 'collab' : state.board] || '';
+    $('body').placeholder = hint;
+    const first = $('blocks').querySelector('.ed-text'); if (first) first.placeholder = hint;
+    const bodyNeed = !(state.board === 'creation' || (state.board === 'knowhow' && p === 'prompt') || state.board === 'tool');
+    $('bodyLabel').innerHTML = `본문${bodyNeed ? ' <em class="need">필수</em>' : ''}`;
+    const k = radio('kind');
+    const imgNeed = state.board === 'creation' && ['game', 'webapp', 'software', 'image'].includes(k);
+    $('imgLabel').innerHTML = (state.board === 'creation' ? '스크린샷·이미지' : '이미지') + (imgNeed ? ' <em class="need">필수</em>' : '');
+    $('imgLimit').textContent = `${state.imgs.length}/${imgMax()}`;
+    if (!editId) $('pgTitle').textContent = `${BOARD[state.board]} 글쓰기`;
+  };
+  document.querySelectorAll('#boards [data-b]').forEach(b => b.onclick = () => {
+    if (editId) return;
+    state.board = b.dataset.b;
+    history.replaceState(null, '', `?board=${state.board}`);
+    refresh(); checkDraft();
+  });
+  form.addEventListener('change', e => { if (['kind', 'ptype'].includes(e.target.name)) refresh(); });
+
+  // ── 글자 수
+  form.addEventListener('input', e => { const c = form.querySelector(`[data-count="${e.target.id}"]`); if (c) c.textContent = e.target.value.length; });
+
+  // ── 본문 편집기 (네이버 블로그처럼 글 칸 · 사진 · 글 칸이 차례로 쌓임)
+  // 실제 값은 숨긴 #body 에 '![설명](주소)' 한 줄로 저장 → 글 화면의 renderBody 가 그 자리에 사진을 그림
+  const FIG = /^!\[([^\]\n]*)\]\((https:\/\/[^\s)]+)\)(?:\{w=(\d{2,3})\})?$/;
+  const SIZES = [['40', '작게'], ['', '보통'], ['100', '크게']];  // 보통 = 기본 크기(최대 600px)
+  const blocks = $('blocks');
+  let cur = null;  // 마지막으로 글자를 쓰던 글 칸
+  const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  const textBlock = (v = '') => {
+    const t = document.createElement('textarea');
+    t.className = 'ed-text'; t.rows = 2; t.value = v;
+    return t;
+  };
+  const setSize = (f, w) => {
+    f.dataset.w = w || '';
+    f.style.setProperty('--w', w ? w + '%' : '');
+    f.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === (w || '')));
+  };
+  const figBlock = (url, cap = '', w = '') => {
+    const f = document.createElement('figure');
+    f.className = 'ed-fig'; f.dataset.url = url;
+    f.innerHTML = `<div class="ed-fig-in"><img src="${esc(url)}" alt=""><button type="button" class="ed-fig-x" title="사진 빼기">×</button><button type="button" class="ed-fig-edit" title="돌리기·자르기">편집</button>`
+      + `<div class="ed-size" role="group" aria-label="사진 크기">${SIZES.map(([v, l]) => `<button type="button" data-size="${v}">${l}</button>`).join('')}</div>`
+      + `<div class="ed-mv"><button type="button" data-mv="-1" aria-label="사진 위로">▲</button><button type="button" data-mv="1" aria-label="사진 아래로">▼</button></div></div>`
+      + `<input class="ed-cap" placeholder="사진 설명 (선택)" maxlength="80">`;
+    f.querySelector('.ed-cap').value = cap;
+    setSize(f, w);
+    return f;
+  };
+  // 글 칸이 비거나 사진끼리 붙지 않게: 맨 앞·맨 뒤·사진 사이에는 항상 글 칸
+  const tidy = () => {
+    let prev = null;
+    [...blocks.children].forEach(el => {
+      if (el.matches('.ed-text') && prev?.matches('.ed-text')) { prev.value = [prev.value.replace(/\n+$/, ''), el.value.replace(/^\n+/, '')].filter(Boolean).join('\n\n'); el.remove(); return; }
+      if (el.matches('.ed-fig') && (!prev || prev.matches('.ed-fig'))) el.before(textBlock());
+      prev = el;
+    });
+    if (!blocks.lastElementChild || blocks.lastElementChild.matches('.ed-fig')) blocks.append(textBlock());
+    const ts = blocks.querySelectorAll('.ed-text');
+    ts.forEach((t, i) => { t.placeholder = i === 0 ? $('body').placeholder : '이어서 쓰기'; grow(t); });
+  };
+  const sync = () => {
+    $('body').value = [...blocks.children].map(el => el.matches('.ed-fig')
+      ? `![${el.querySelector('.ed-cap').value.replace(/[\]\n]/g, '').trim()}](${el.dataset.url})${el.dataset.w ? `{w=${el.dataset.w}}` : ''}`
+      : el.value.replace(/^\n+|\s+$/g, '')).filter(Boolean).join('\n\n');
+    $('body').dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const edLoad = text => {
+    blocks.innerHTML = '';
+    let buf = [];
+    const flush = () => { blocks.append(textBlock(buf.join('\n').replace(/^\n+|\n+$/g, ''))); buf = []; };
+    for (const line of String(text || '').replace(/\r/g, '').split('\n')) {
+      const m = line.trim().match(FIG);
+      if (m) { flush(); blocks.append(figBlock(m[2], m[1], m[3] || '')); } else buf.push(line);
+    }
+    flush(); tidy(); cur = blocks.querySelector('.ed-text');
+  };
+  // 지금 글 쓰던 자리를 둘로 나누고 그 사이에 사진
+  const edInsert = url => {
+    blocks.querySelector(`.ed-fig[data-url="${CSS.escape(url)}"]`)?.remove();
+    const t = cur && cur.isConnected ? cur : blocks.lastElementChild;
+    const at = t.selectionStart ?? t.value.length;
+    const after = textBlock(t.value.slice(at).replace(/^\n+/, ''));
+    t.value = t.value.slice(0, at).replace(/\n+$/, '');
+    t.after(figBlock(url), after);
+    tidy(); sync(); cur = after; after.focus(); after.setSelectionRange(0, 0);
+  };
+  // 사진 목록에서 빠진 사진은 본문에서도 빼기
+  const edPrune = () => { blocks.querySelectorAll('.ed-fig').forEach(f => { if (!state.imgs.includes(f.dataset.url)) f.remove(); }); tidy(); sync(); };
+  blocks.addEventListener('input', e => { if (e.target.matches('.ed-text')) grow(e.target); sync(); });
+  blocks.addEventListener('focusin', e => { if (e.target.matches('.ed-text')) cur = e.target; });
+  blocks.addEventListener('click', e => {
+    if (e.target.matches('.ed-fig-edit')) { openImgEd(e.target.closest('.ed-fig').dataset.url); return; }
+    const sz = e.target.closest('[data-size]');
+    if (sz) { setSize(sz.closest('.ed-fig'), sz.dataset.size); sync(); return; }
+    const mv = e.target.closest('[data-mv]');
+    if (mv) {  // 사진 위·아래로: 옆 글 문단(빈 글 칸은 건너뜀)이나 사진 하나를 지나감
+      const f = mv.closest('.ed-fig'), up = mv.dataset.mv === '-1', step = el => up ? el?.previousElementSibling : el?.nextElementSibling;
+      let s = step(f);
+      if (s?.matches('.ed-text') && !s.value.trim()) s = step(s);
+      if (!s) return;
+      up ? s.before(f) : s.after(f);
+      tidy(); sync(); f.scrollIntoView({ block: 'nearest' }); mv.focus();
+      return;
+    }
+    if (!e.target.matches('.ed-fig-x')) return;
+    const f = e.target.closest('.ed-fig'), url = f.dataset.url;
+    f.remove(); state.imgs = state.imgs.filter(u => u !== url); drawThumbs(); save(); tidy(); sync();
+  });
+  // 사진 바로 뒤 글 칸 맨 앞에서 지우기(Backspace) → 사진 빼기
+  blocks.addEventListener('keydown', e => {
+    const t = e.target;
+    if (e.key === 'Backspace' && t.matches('.ed-text') && t.selectionStart === 0 && t.selectionEnd === 0 && t.previousElementSibling?.matches('.ed-fig')) {
+      e.preventDefault(); t.previousElementSibling.querySelector('.ed-fig-x').click();
+    }
+  });
+  const putFiles = async files => { const urls = await addFiles(files); for (const u of urls || []) edInsert(u); };
+  $('edPhoto').onclick = () => $('edFile').click();
+  $('edFile').onchange = e => { putFiles(e.target.files); e.target.value = ''; };
+  blocks.addEventListener('dragover', e => e.preventDefault());
+  blocks.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); e.stopPropagation(); if (e.target.matches('.ed-text')) cur = e.target; putFiles(e.dataTransfer.files); } });
+  edLoad('');
+
+  // ── 본문 꾸미기 (지금 쓰는 글 칸에)
+  const wrap = (before, after = before, ph = '') => {
+    const t = cur, s = t.selectionStart, en = t.selectionEnd, sel = t.value.slice(s, en) || ph;
+    t.setRangeText(before + sel + after, s, en, 'end');
+    t.focus(); t.selectionStart = s + before.length; t.selectionEnd = s + before.length + sel.length;
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const linePrefix = pre => {
+    const t = cur, s = t.value.lastIndexOf('\n', t.selectionStart - 1) + 1, en = t.selectionEnd;
+    const chunk = t.value.slice(s, en).split('\n').map(l => pre + l).join('\n');
+    t.setRangeText(chunk, s, en, 'end'); t.focus();
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  document.querySelectorAll('[data-md]').forEach(b => b.onclick = () => ({
+    bold: () => wrap('**', '**', '굵게'),
+    link: () => wrap('[', '](https://)', '링크 글자'),
+    list: () => linePrefix('- '),
+    quote: () => linePrefix('> '),
+    code: () => wrap('\n```\n', '\n```\n', '코드'),
+  })[b.dataset.md]());
+  $('prevBtn').onclick = () => {
+    const on = $('preview').hidden;
+    $('preview').hidden = !on; blocks.hidden = on;
+    $('prevBtn').setAttribute('aria-pressed', on);
+    if (on) $('preview').innerHTML = renderBody($('body').value, state.imgs) || '<p class="hint">본문이 비어 있습니다.</p>';
+  };
+
+  // ── 도구 고르기
+  const { data: toolRows } = await sb.from('dz_tools').select('id, slug, name, name_ko, aliases, category').eq('active', true).order('sort');
+  const TOOLS = toolRows || [];
+  const toolName = t => t.name_ko && t.name_ko !== t.name ? `${t.name} (${t.name_ko})` : t.name;
+  const norm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+  const findTools = q => { const n = norm(q); return !n ? [] : TOOLS.filter(t => [t.name, t.name_ko, t.slug, ...(t.aliases || [])].some(x => norm(x).includes(n))).slice(0, 8); };
+  const drawTags = () => {
+    $('toolTags').innerHTML = state.tools.map(id => TOOLS.find(t => t.id === id)).filter(Boolean)
+      .map(t => `<button type="button" class="tag-x" data-rm="${t.id}">${esc(toolName(t))}<i aria-hidden="true">×</i><span class="sr">빼기</span></button>`).join('');
+    const m = TOOLS.find(t => t.id === state.mainTool);
+    $('mainToolTags').innerHTML = m ? `<button type="button" class="tag-x" data-rm-main>${esc(toolName(m))} · ${esc(TOOL_CAT[m.category])}<i aria-hidden="true">×</i></button>` : '';
+  };
+  $('toolTags').onclick = e => { const id = +e.target.closest('[data-rm]')?.dataset.rm; if (id) { state.tools = state.tools.filter(x => x !== id); drawTags(); save(); } };
+  $('mainToolTags').onclick = e => { if (e.target.closest('[data-rm-main]')) { state.mainTool = null; drawTags(); save(); } };
+  document.querySelectorAll('[data-picker]').forEach(p => {
+    const input = p.querySelector('input'), list = p.querySelector('.pick-list'), main = p.dataset.picker === 'main';
+    let items = [], active = 0;
+    const draw = () => {
+      list.hidden = !input.value.trim();
+      list.innerHTML = items.length
+        ? items.map((t, i) => `<li role="option" data-id="${t.id}" class="${i === active ? 'on' : ''}">${esc(toolName(t))}<small>${esc(TOOL_CAT[t.category])}</small></li>`).join('')
+        : `<li class="none">목록에 없는 도구입니다.${me.level >= 2 ? ' <a href="/settings/#toolReq">내 정보에서 새 도구를 신청</a>할 수 있습니다.' : ' 레벨 2부터 새 도구 등록을 신청할 수 있습니다.'}</li>`;
+    };
+    const pick = id => {
+      if (main) state.mainTool = id;
+      else if (!state.tools.includes(id)) { if (state.tools.length >= 5) { say($('msg'), '사용한 도구는 5개까지 고를 수 있습니다.'); return; } state.tools.push(id); }
+      input.value = ''; list.hidden = true; drawTags(); save();
+    };
+    input.addEventListener('input', () => { items = findTools(input.value); active = 0; draw(); });
+    input.addEventListener('keydown', e => {
+      if (list.hidden || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); pick(items[active].id); }
+      else if (e.key === 'Escape') list.hidden = true;
+    });
+    list.addEventListener('mousedown', e => { const id = +e.target.closest('[data-id]')?.dataset.id; if (id) { e.preventDefault(); pick(id); } });
+    input.addEventListener('blur', () => setTimeout(() => list.hidden = true, 120));
+  });
+
+  // ── 이미지
+  const imgMax = () => 30;  // 레벨과 상관없이 30장 (DB 표 제약도 30장)
+  const drawThumbs = () => {
+    // 썸네일(대표 사진)은 사진마다 버튼으로 직접 고름. 고른 사진이 맨 앞으로 가서 메인·목록 썸네일이 됨
+    $('thumbs').innerHTML = state.imgs.map((u, i) => `<div class="thumb${i === 0 ? ' is-cover' : ''}"><img src="${esc(u)}" alt="">${i === 0 ? '<span class="cover">대표사진</span>' : ''}`
+      + `<button type="button" data-img="${i}" aria-label="이미지 빼기">×</button>${i ? `<button type="button" class="to-cover" data-cover="${i}">대표사진으로</button>` : ''}<button type="button" class="to-body" data-put="${i}">본문에 넣기</button><button type="button" class="to-edit" data-edit="${i}">편집</button></div>`).join('');
+    $('coverHelp').hidden = state.imgs.length < 2;
+    $('putHelp').hidden = !state.imgs.length;
+    $('imgLimit').textContent = `${state.imgs.length}/${imgMax()}`;
+  };
+  $('thumbs').onclick = e => {
+    const rm = e.target.dataset.img, cv = e.target.dataset.cover, put = e.target.dataset.put;
+    if (e.target.dataset.edit !== undefined) return openImgEd(state.imgs[+e.target.dataset.edit]);
+    if (put !== undefined) {  // 본문에서 마지막으로 글자를 쓰던 자리에 사진 넣기
+      edInsert(state.imgs[+put]);
+      return say($('imgMsg'), '본문에 사진을 넣었어요.', true);
+    }
+    if (rm !== undefined) state.imgs.splice(+rm, 1);
+    if (cv !== undefined) state.imgs.unshift(state.imgs.splice(+cv, 1)[0]);
+    drawThumbs(); save(); if (rm !== undefined) edPrune();
+  };
+  const uploadBlob = async blob => {
+    const path = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
+    const up = await sb.storage.from('post-images').upload(path, blob, { contentType: 'image/webp' });
+    if (up.error) throw up.error;
+    return sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+  };
+
+  // ── 사진 편집: 돌리기 · 좌우 뒤집기 · 자르기 → 새 사진으로 올려서 같은 자리를 바꿔 끼움
+  const ie = { url: '', bmp: null, rot: 0, flip: false, ratio: 0, crop: null, drag: null };
+  const ieCv = $('ieCanvas');
+  const ieBase = () => {  // 돌리고 뒤집은 원본 크기 그림
+    const { bmp, rot, flip } = ie, side = rot % 2 === 1;
+    const c = document.createElement('canvas');
+    c.width = side ? bmp.height : bmp.width; c.height = side ? bmp.width : bmp.height;
+    const g = c.getContext('2d');
+    g.translate(c.width / 2, c.height / 2); g.rotate(rot * Math.PI / 2); if (flip) g.scale(-1, 1);
+    g.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
+    return c;
+  };
+  const ieDraw = () => {
+    const base = ieBase();
+    const k = Math.min(1, Math.min(window.innerWidth - 64, 900) / base.width, Math.max(200, window.innerHeight - 230) / base.height);
+    ieCv.width = Math.round(base.width * k); ieCv.height = Math.round(base.height * k);
+    const g = ieCv.getContext('2d');
+    g.drawImage(base, 0, 0, ieCv.width, ieCv.height);
+    if (ie.crop) {  // 고른 칸 밖은 어둡게
+      const { x, y, w, h } = ie.crop, W = ieCv.width, H = ieCv.height;
+      g.fillStyle = 'rgba(0,0,0,.55)';
+      g.fillRect(0, 0, W, y * H); g.fillRect(0, (y + h) * H, W, H - (y + h) * H);
+      g.fillRect(0, y * H, x * W, h * H); g.fillRect((x + w) * W, y * H, W - (x + w) * W, h * H);
+      g.strokeStyle = '#D4FF3F'; g.lineWidth = 2; g.strokeRect(x * W + 1, y * H + 1, w * W - 2, h * H - 2);
+    }
+  };
+  const iePt = e => { const r = ieCv.getBoundingClientRect(); return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }; };
+  ieCv.addEventListener('pointerdown', e => {
+    ieCv.setPointerCapture(e.pointerId);
+    const p = iePt(e), c = ie.crop;
+    ie.drag = c && p.x > c.x && p.x < c.x + c.w && p.y > c.y && p.y < c.y + c.h ? { move: true, p, c: { ...c } } : { move: false, p };
+  });
+  ieCv.addEventListener('pointermove', e => {
+    if (!ie.drag) return;
+    const p = iePt(e), d = ie.drag;
+    if (d.move) {
+      ie.crop = { ...d.c, x: Math.min(1 - d.c.w, Math.max(0, d.c.x + p.x - d.p.x)), y: Math.min(1 - d.c.h, Math.max(0, d.c.y + p.y - d.p.y)) };
+    } else {
+      const down = p.y >= d.p.y, right = p.x >= d.p.x;
+      let w = Math.abs(p.x - d.p.x), h = Math.abs(p.y - d.p.y);
+      if (ie.ratio) {  // 비율 고정 (화면에 보이는 가로세로 비율 기준)
+        const asp = ieCv.width / ieCv.height, room = down ? 1 - d.p.y : d.p.y;
+        h = w * asp / ie.ratio;
+        if (h > room) { h = room; w = h * ie.ratio / asp; }
+      }
+      ie.crop = { x: right ? d.p.x : d.p.x - w, y: down ? d.p.y : d.p.y - h, w, h };
+    }
+    ieDraw();
+  });
+  ieCv.addEventListener('pointerup', () => { ie.drag = null; if (ie.crop && (ie.crop.w < .02 || ie.crop.h < .02)) { ie.crop = null; ieDraw(); } });
+  $('imgEd').addEventListener('click', e => {
+    const b = e.target.closest('[data-ie],[data-ratio]'); if (!b) return;
+    if (b.dataset.ratio !== undefined) {
+      ie.ratio = +b.dataset.ratio; ie.crop = null;
+      $('imgEd').querySelectorAll('[data-ratio]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }
+    const a = b.dataset.ie;
+    if (a === 'left') { ie.rot = (ie.rot + 3) % 4; ie.crop = null; }
+    if (a === 'right') { ie.rot = (ie.rot + 1) % 4; ie.crop = null; }
+    if (a === 'flip') { ie.flip = !ie.flip; ie.crop = null; }
+    if (a === 'reset') Object.assign(ie, { rot: 0, flip: false, crop: null });
+    ieDraw();
+  });
+  const openImgEd = async url => {
+    say($('ieMsg'), '');
+    Object.assign(ie, { url, rot: 0, flip: false, ratio: 0, crop: null, drag: null });
+    $('imgEd').querySelectorAll('[data-ratio]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ratio === '0'));
+    try { ie.bmp = await createImageBitmap(await (await fetch(url, { mode: 'cors' })).blob()); }
+    catch { say($('imgMsg'), '이 사진은 편집할 수 없어요. 다시 올려 주세요.'); return; }
+    $('imgEd').showModal(); ieDraw();
+  };
+  $('ieCancel').onclick = () => $('imgEd').close();
+  $('ieSave').onclick = async () => {
+    if (!ie.rot && !ie.flip && !ie.crop) { $('imgEd').close(); return; }
+    $('ieSave').disabled = true; say($('ieMsg'), '저장하는 중이에요…', true);
+    try {
+      const base = ieBase(), c = ie.crop || { x: 0, y: 0, w: 1, h: 1 };
+      const sx = Math.round(c.x * base.width), sy = Math.round(c.y * base.height), sw = Math.max(1, Math.round(c.w * base.width)), sh = Math.max(1, Math.round(c.h * base.height));
+      const k = Math.min(1, 1600 / Math.max(sw, sh)), out = document.createElement('canvas');
+      out.width = Math.round(sw * k); out.height = Math.round(sh * k);
+      out.getContext('2d').drawImage(base, sx, sy, sw, sh, 0, 0, out.width, out.height);
+      const blob = await new Promise(r => out.toBlob(r, 'image/webp', 0.88));
+      const url = await uploadBlob(blob);
+      const i = state.imgs.indexOf(ie.url); if (i >= 0) state.imgs[i] = url;
+      blocks.querySelectorAll('.ed-fig').forEach(f => { if (f.dataset.url === ie.url) { f.dataset.url = url; f.querySelector('img').src = url; } });
+      drawThumbs(); save(); sync(); say($('ieMsg'), ''); $('imgEd').close();
+    } catch (err) { say($('ieMsg'), errText(err, '저장하지 못했어요. 다시 해 주세요.')); }
+    $('ieSave').disabled = false;
+  };
+
+  const addFiles = async files => {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    const urls = [];
+    if (!list.length) return urls;
+    if (state.imgs.length + list.length > imgMax()) { say($('imgMsg'), `이미지는 한 글에 ${imgMax()}장까지 올릴 수 있어요.`); return urls; }
+    say($('imgMsg'), '올리는 중입니다…', true);
+    for (const f of list) {
+      if (f.size > 20 * 1024 * 1024) { say($('imgMsg'), `${f.name}: 20MB가 넘어요. 원본은 아래 ‘원본 파일’ 칸에 구글 드라이브 링크로 넣어 주세요.`); continue; }
+      try {
+        const url = await uploadBlob(await toWebp(f, 1600));
+        state.imgs.push(url); urls.push(url);
+        drawThumbs(); save();
+      } catch (err) { say($('imgMsg'), errText(err, '이미지를 올리지 못했습니다. 다른 이미지로 해 보세요.')); return urls; }
+    }
+    say($('imgMsg'), '');
+    return urls;
+  };
+  $('imgFile').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+  const drop = $('drop');
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
+  document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && !$('drop').closest('[hidden]')) { e.preventDefault(); e.target.closest?.('#blocks') ? putFiles(f) : addFiles(f); } });
+
+  // ── 제작기: 내 창작물 목록
+  const { data: mine } = await sb.from('dz_posts').select('id, title').eq('user_id', me.id).eq('board', 'creation').eq('author_deleted', false).order('created_at', { ascending: false }).limit(50);
+  $('related').insertAdjacentHTML('beforeend', (mine || []).map(p => `<option value="${p.id}">${esc(p.title)}</option>`).join(''));
+
+  // ── 양식 값 모으기 · 채우기
+  const fieldsEls = () => [...form.querySelectorAll('[data-f]')].filter(el => !el.closest('[hidden]'));
+  const collect = () => {
+    const fields = {};
+    for (const el of fieldsEls()) {
+      const v = el.type === 'checkbox' ? el.checked : el.value.trim();
+      if (v !== '' && v !== false) fields[el.dataset.f] = v;
+    }
+    const plats = [...$('platforms').querySelectorAll('input:checked')].map(i => i.value);
+    if (!$('platforms').closest('[hidden]') && plats.length) fields.platforms = plats;
+    const b = state.board;
+    return {
+      board: b, title: $('title').value.trim(), body: $('body').value,
+      kind: ['creation', 'knowhow', 'question'].includes(b) ? radio('kind') : null,
+      ptype: ['tool', 'knowhow', 'free'].includes(b) ? radio('ptype') : null,
+      status: b === 'creation' ? radio('status') : null,
+      summary: b === 'creation' ? ($('summary').value.trim() || null) : null,
+      price_type: b === 'creation' && ['game', 'webapp', 'software'].includes(radio('kind')) ? radio('price') : null,
+      feedback_wanted: b === 'creation' && $('feedback').checked,
+      tool_id: b === 'tool' ? state.mainTool : null,
+      related_post_id: b === 'knowhow' && radio('ptype') === 'making' && $('related').value ? +$('related').value : null,
+      images: ['suggest'].includes(b) ? [] : state.imgs,
+      fields,
+    };
+  };
+  const fill = d => {
+    $('title').value = d.title || ''; $('body').value = d.body || '';
+    $('summary').value = d.summary || '';
+    setRadio('kind', d.kind); setRadio('ptype', d.ptype); setRadio('status', d.status); setRadio('price', d.price_type);
+    $('feedback').checked = !!d.feedback_wanted;
+    const f = d.fields || {};
+    form.querySelectorAll('[data-f]').forEach(el => { const v = f[el.dataset.f]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? ''; });
+    $('platforms').querySelectorAll('input').forEach(i => i.checked = (f.platforms || []).includes(i.value));
+    $('related').value = d.related_post_id || '';
+    state.imgs = [...(d.images || [])];
+    state.tools = [...(d.tools || [])]; state.mainTool = d.tool_id || null;
+    form.querySelectorAll('[data-count]').forEach(c => c.textContent = ($(c.dataset.count)?.value || '').length);
+    edLoad(d.body || '');
+    drawThumbs(); drawTags(); refresh();
+  };
+
+  // ── 임시 저장 (이 기기 안에서만, 새 글일 때)
+  const draftKey = () => `dz-draft:${me.id}:${state.board}`;
+  let saveTimer;
+  const save = () => {
+    if (editId) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        const d = { ...collect(), tools: state.tools, at: Date.now() };
+        if (d.title || d.body.trim() || d.images.length) localStorage.setItem(draftKey(), JSON.stringify(d));
+      } catch {}
+    }, 600);
+  };
+  form.addEventListener('input', save);
+  form.addEventListener('change', save);
+  const checkDraft = () => {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(draftKey()) || 'null'); } catch {}
+    $('draftBar').hidden = !d || editId;
+    $('draftLoad').onclick = () => { fill(d); $('draftBar').hidden = true; };
+    $('draftDrop').onclick = () => { try { localStorage.removeItem(draftKey()); } catch {} $('draftBar').hidden = true; };
+  };
+  addEventListener('beforeunload', e => {
+    if (form.dataset.sent || editId) return;
+    if ($('title').value.trim() || $('body').value.trim()) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  // ── 검사 (DB 규칙과 같음. DB가 마지막으로 한 번 더 막음)
+  const URL_RE = /^https:\/\/\S+$/;
+  const DRIVE_RE = /^https:\/\/(drive|docs)\.google\.com\/\S+$/;
+  const check = d => {
+    const f = d.fields, k = d.kind, p = d.ptype;
+    if (['tool', 'knowhow'].includes(d.board) && !p) return '유형을 골라 주세요.';
+    if (d.board === 'free' && !p) return '말머리를 골라 주세요.';
+    if (['creation', 'knowhow', 'question'].includes(d.board) && !k) return '종류를 골라 주세요.';
+    if (d.board === 'tool' && !d.tool_id) return '도구를 골라 주세요.';
+    if (d.board === 'creation' && !d.status) return '상태(완성/개발중)를 골라 주세요.';
+    if (d.title.length < 2) return '제목을 2자 이상 적어 주세요.';
+    if (d.board === 'creation') {
+      if (!d.summary || d.summary.length < 2) return '한 줄 소개를 적어 주세요.';
+      if (['game', 'webapp', 'software'].includes(k)) {
+        if (!URL_RE.test(f.try_url || '')) return '써 보기 링크를 https:// 로 시작하는 주소로 넣어 주세요.';
+        if (!f.platforms?.length) return '실행 환경을 골라 주세요.';
+        if (!d.price_type) return '가격(무료/일부 유료/유료)을 골라 주세요.';
+        if (!d.images.length) return '스크린샷을 1장 이상 올려 주세요.';
+      }
+      if (k === 'image' && !d.images.length) return '이미지를 1장 이상 올려 주세요.';
+      if (k === 'video' && !URL_RE.test(f.video_url || '')) return '영상 링크를 넣어 주세요.';
+      if (k === 'audio' && !URL_RE.test(f.listen_url || '')) return '듣기 링크를 넣어 주세요.';
+      if (k === 'text' && d.body.trim().length < 20 && !URL_RE.test(f.read_url || '')) return '본문을 20자 이상 적거나 읽기 링크를 넣어 주세요.';
+      if (k === 'etc' && !d.images.length && !URL_RE.test(f.link_url || '')) return '결과물을 볼 수 있는 링크나 이미지를 넣어 주세요.';
+      if (!state.tools.length) return '사용한 도구를 1개 이상 골라 주세요.';
+      if (!f.confirm_original) return '직접 만든 것인지 확인 칸에 체크해 주세요.';
+    }
+    if (d.board === 'tool' && p === 'news' && !URL_RE.test(f.source_url || '')) return '출처 링크를 넣어 주세요.';
+    if (d.board === 'tool' && p === 'review' && !(f.used_period && f.pricing && f.pros && f.cons)) return '써 본 기간, 요금, 장점, 단점을 모두 적어 주세요.';
+    if (d.board === 'knowhow' && p === 'prompt' && !(f.model && f.prompt)) return '사용한 도구·모델과 프롬프트 원문을 적어 주세요.';
+    const bodyNeed = ['question', 'free', 'suggest', 'notice'].includes(d.board) || (d.board === 'knowhow' && p !== 'prompt');
+    if (bodyNeed && d.body.trim().length < 10) return '본문을 10자 이상 적어 주세요.';
+    for (const [key, v] of Object.entries(f)) if (key.endsWith('_url') && v && !URL_RE.test(v)) return '링크는 https:// 로 시작하는 주소만 넣을 수 있습니다.';
+    if (f.original_url && !DRIVE_RE.test(f.original_url)) return '원본 파일은 구글 드라이브 링크(drive.google.com)만 넣을 수 있어요.';
+    if (/(^|[^a-z0-9.])(bit\.ly|goo\.gl|tinyurl\.com|t\.co|han\.gl|me2\.kr|url\.kr|vo\.la|buly\.kr|is\.gd|ow\.ly|cutt\.ly|shorturl\.at|rebrand\.ly)\//i.test(d.body + JSON.stringify(f)))
+      return '단축 주소(bit.ly 등)는 쓸 수 없습니다. 원래 주소를 넣어 주세요.';
+    return null;
+  };
+
+  // ── 등록 · 고치기 · 삭제
+  const saveTools = async postId => {
+    const ids = state.board === 'tool' ? [state.mainTool] : state.tools;
+    if (editId) await sb.from('dz_post_tools').delete().eq('post_id', postId);
+    if (ids.length) {
+      const { error } = await sb.from('dz_post_tools').insert(ids.map(tool_id => ({ post_id: postId, tool_id })));
+      if (error) throw error;
+    }
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('submitBtn');
+    if (state.locked) {
+      btn.disabled = true;
+      const { error } = await sb.from('dz_posts').update({ addendum: $('addendum').value.trim() || null }).eq('id', editId);
+      btn.disabled = false;
+      if (error) return say($('msg'), errText(error));
+      form.dataset.sent = 1; location.href = `/p/?id=${editId}`; return;
+    }
+    const d = collect(), problem = check(d);
+    if (problem) return say($('msg'), problem);
+    btn.disabled = true; say($('msg'), '');
+    try {
+      let id = editId;
+      if (editId) {
+        const { board, ...patch } = d;
+        const { error } = await sb.from('dz_posts').update(patch).eq('id', editId);
+        if (error) throw error;
+      } else {
+        const { data, error } = await sb.from('dz_posts').insert({ ...d, user_id: me.as?.id || me.id }).select('id').single();  // 부계정을 골랐으면 그 이름으로
+        if (error) throw error;
+        id = data.id;
+      }
+      if (['creation', 'knowhow', 'question', 'tool'].includes(state.board)) await saveTools(id);
+      try { localStorage.removeItem(draftKey()); } catch {}
+      form.dataset.sent = 1;
+      location.href = `/p/?id=${id}`;
+    } catch (err) { say($('msg'), errText(err, '등록하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.')); btn.disabled = false; }
+  };
+  $('delBtn').onclick = async () => {
+    if (!confirm('이 글을 지울까요? 댓글이 달린 글은 본문만 가려지고 댓글은 남습니다.')) return;
+    const { error } = await sb.rpc('dz_delete_post', { p_id: +editId });
+    if (error) return say($('msg'), errText(error));
+    form.dataset.sent = 1; location.href = '/';
+  };
+
+  // ── 시작
+  if (editId) {
+    const { data: p } = await sb.from('dz_posts').select('*, dz_post_tools(tool_id)').eq('id', editId).maybeSingle();
+    if (!p || !(me.myIds.includes(p.user_id) || me.role === 'admin') || p.author_deleted) {
+      document.querySelector('main').outerHTML = '<main class="wrap narrow"><div class="pg-head"><h1 class="pg-title">글 고치기</h1></div><p class="notice-box">고칠 수 없는 글입니다. 내가 쓴 글인지, 지워진 글은 아닌지 확인해 주세요.</p></main>';
+    } else {
+      state.board = p.board; state.post = p;
+      $('pgTitle').textContent = '글 고치기';
+      $('pgLead').textContent = `${BOARD[p.board]} 게시판의 글입니다. 게시판은 바꿀 수 없습니다.`;
+      $('boards').hidden = true; $('delBtn').hidden = !!p.accepted_comment_id;
+      $('cancelBtn').href = `/p/?id=${p.id}`; $('submitBtn').textContent = '고치기';
+      if (p.accepted_comment_id) { state.locked = true; $('lockedNote').hidden = false; $('addendumBox').hidden = false; $('addendum').value = p.addendum || ''; }
+      fill({ ...p, tools: (p.dz_post_tools || []).map(t => t.tool_id).filter(id => id !== p.tool_id || p.board !== 'tool') });
+      $('page').hidden = false;
+    }
+  } else {
+    $('page').hidden = false;
+    refresh(); drawThumbs(); drawTags(); checkDraft();
+    $('title').focus();
+  }
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · AI 창작물 커뮤니티 · 운영: 디엘존 운영팀 · 문의 dlzone.kr@gmail.com</p>
+    <p>일부 링크는 ‘광고’ 표시가 붙은 제휴 링크이며, 이를 통해 가입·구매하면 운영자가 수수료를 받을 수 있습니다.</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/best/">베스트</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

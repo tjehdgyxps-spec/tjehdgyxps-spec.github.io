@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta name="google-adsense-account" content="ca-pub-1537305411109606">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1537305411109606" crossorigin="anonymous"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스크랩 - 디엘존</title>
+<meta name="description" content="디엘존 내 스크랩">
+<meta name="robots" content="noindex">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="스크랩 - 디엘존">
+<meta property="og:description" content="디엘존 내 스크랩">
+<meta property="og:url" content="https://dlnet.kr/scraps/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=d8e2e944">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=fe193875"></script>
+<script defer src="/board.js?v=c4921c81"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>AI 창작 커뮤니티</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="창작물, 도구, 프롬프트 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/creation/">AI 창작물</a><a href="/tools/">AI 도구</a><a href="/contest/">공모전</a><a href="/knowhow/">프롬프트/노하우</a><a href="/question/">질문</a><a href="/free/">자유게시판</a><a href="/notice/">공지사항</a><a href="/suggest/">건의</a><a href="/best/">베스트</a><a href="/tool/">AI 도구 사전</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap" id="page" hidden>
+  <div class="b-head"><div><h1 class="pg-title">스크랩</h1><p class="lead">스크랩한 글은 나만 볼 수 있습니다.</p></div></div>
+  <ul class="list rows2" id="list" style="margin-top:14px"></ul>
+</main>
+<script type="module">
+const { me } = await DZ;
+if (!me) location.replace(loginUrl());
+else {
+  $('page').hidden = false;
+  $('list').innerHTML = skeleton(6);
+  const { data } = await sb.from('dz_scraps').select(`created_at, post:dz_posts(${LIST_COLS})`).eq('user_id', me.id).order('created_at', { ascending: false }).limit(200);
+  const posts = (data || []).map(s => s.post).filter(Boolean);
+  $('list').innerHTML = posts.length ? ROW_HEAD + posts.map(p => rowHtml(p, false)).join('') : '<li class="empty" style="display:block">스크랩한 글이 없습니다. 글 화면의 ‘스크랩’ 버튼으로 모아 둘 수 있습니다.</li>';
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · AI 창작물 커뮤니티 · 운영: 디엘존 운영팀 · 문의 dlzone.kr@gmail.com</p>
+    <p>일부 링크는 ‘광고’ 표시가 붙은 제휴 링크이며, 이를 통해 가입·구매하면 운영자가 수수료를 받을 수 있습니다.</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/best/">베스트</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>
