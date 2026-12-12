@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 테스터 12명 구하기 · 비공개 테스트 품앗이 - 디엘존</title>
+<meta name="description" content="구글 플레이 비공개 테스트 12명·14일, 테스터를 서로 채워 주는 개발자 품앗이. 그룹 가입부터 테스트 참여까지 눌러서 따라 하면 됩니다">
+<link rel="canonical" href="https://dlnet.kr/pumasi/"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="구글 테스터 12명 구하기 · 비공개 테스트 품앗이 - 디엘존">
+<meta property="og:description" content="구글 플레이 비공개 테스트 12명·14일, 테스터를 서로 채워 주는 개발자 품앗이. 그룹 가입부터 테스트 참여까지 눌러서 따라 하면 됩니다">
+<meta property="og:url" content="https://dlnet.kr/pumasi/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+</head>
+<body data-tab="pumasi">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/" aria-current="page">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap">
+  <section class="pm-intro">
+    <div>
+      <h1 id="pmH">테스터 20명, 여기서 채우세요</h1>
+      <p>구글 기준은 12명·14일. 남의 앱을 도와줄수록 내 앱이 위에 보입니다.</p>
+    </div>
+    <a class="btn primary" href="/pumasi-write/">내 앱 올리기</a>
+  </section>
+
+  <nav class="pm-tabs" aria-label="품앗이 종류">
+    <a href="/pumasi/" data-t="test">테스터 구해요<i id="nTest"></i></a>
+    <a href="/promo/">내 앱 홍보 ›<i id="nRel"></i></a>
+    <a class="pm-score" id="score" href="/login/">내 품앗이 <b id="scoreN">로그인</b></a>
+  </nav>
+
+  <section class="pm-mine" id="mine" hidden></section>
+  <ul class="pm-list" id="list"></ul>
+  
+
+  <section class="pm-how">
+    <div><b>1. 내 앱 올리기</b><p>플레이 콘솔에서 비공개 테스트를 만들고, 참여 링크와 구글 그룹 주소를 올립니다. 처음이면 올리는 화면에 순서가 나와 있어요.</p></div>
+    <div><b>2. 남의 앱 테스트하기</b><p>앱 글에서 그룹 가입 → 테스터 되기 → 설치 → 참여하기 버튼을 차례대로 누르면 됩니다. 앱 주인이 확인하면 숫자가 올라가요. 12명이 안 된 앱이 먼저 보입니다.</p></div>
+    <div><b>3. 출시하면 홍보하기</b><p>출시하면 <a href="/promo/">내 앱 홍보</a>로 바꿔 올립니다. 써 본 회원이 '써 봤어요'와 한 줄 의견을 남기고, 내 앱을 써 준 사람 앱으로 바로 갚으러 갈 수 있어요.</p></div>
+  </section>
+</main>
+<script type="module">
+if (new URLSearchParams(location.search).get('t') === 'release') location.replace('/promo/');
+const t = 'test';
+document.querySelector(`.pm-tabs [data-t=${t}]`).setAttribute('aria-current', 'page');
+const PLAT = { android: '안드로이드', ios: '아이폰', web: '웹' }, KD = { software: '앱', game: '게임', webapp: '웹 서비스' };
+$('list').innerHTML = '<li class="pm-empty">불러오는 중…</li>';
+const [{ me }, a, b] = await Promise.all([DZ, sb.rpc('dz_pm_list', { p_ptype: 'test' }), sb.rpc('dz_pm_list', { p_ptype: 'release' })]);
+const rows = (t === 'test' ? a.data : b.data) || [];
+$('nTest').textContent = (a.data || []).length; $('nRel').textContent = (b.data || []).length;
+if (me) {
+  const { data: st } = await sb.rpc('dz_pm_stats', { uid: me.id });
+  $('scoreN').textContent = `해 줌 ${st?.[0]?.given ?? 0} · 받음 ${st?.[0]?.received ?? 0}`;
+  $('score').href = '#mine';
+} else $('score').href = loginUrl();
+// 내 품앗이: 내가 돕는 앱 + 내 앱을 도운 사람(내가 갚고 있는지)
+async function myBoard(me) {
+  const ids = me.myIds;
+  const [{ data: help }, { data: myPosts }] = await Promise.all([
+    sb.from('dz_pm_testers').select('post_id,status,joined_at,confirmed_at').in('user_id', ids),
+    sb.from('dz_posts').select('id,title').eq('board', 'pumasi').eq('ptype', 'test').eq('author_deleted', false).in('user_id', ids)]);
+  const { data: got } = myPosts?.length ? await sb.from('dz_pm_testers').select('post_id,user_id,status').in('post_id', myPosts.map(x => x.id)).neq('status', 'left') : { data: [] };
+  const helpers = [...new Set((got || []).map(r => r.user_id))];
+  const pids = [...new Set((help || []).map(r => r.post_id))];
+  const [{ data: posts }, { data: people }, { data: theirApps }] = await Promise.all([
+    pids.length ? sb.from('dz_posts').select('id,title,user_id').in('id', pids) : { data: [] },
+    helpers.length ? sb.from('profiles').select('id,nickname').in('id', helpers) : { data: [] },
+    helpers.length ? sb.from('dz_posts').select('id,title,user_id').eq('board', 'pumasi').eq('ptype', 'test').eq('author_deleted', false).in('user_id', helpers) : { data: [] }]);
+  const stOf = r => r.status === 'left' ? ['그만둠', 'off'] : r.status === 'joined' ? ['확인 기다리는 중', 'wait']
+    : day(r.confirmed_at) > 14 ? ['14일 채움', 'done'] : [`테스트 중 · ${day(r.confirmed_at)}일째 / 14일`, 'on'];
+  const helpRows = (help || []).map(r => ({ r, p: (posts || []).find(x => x.id === r.post_id) })).filter(x => x.p)
+    .sort((a, b) => (a.r.status === 'left') - (b.r.status === 'left'));
+  const mineHelp = pid => (help || []).find(h => h.post_id === pid && h.status !== 'left');
+  const gotRows = helpers.map(uid => {
+    const nick = (people || []).find(x => x.id === uid)?.nickname || '탈퇴한 회원';
+    const apps = (theirApps || []).filter(a => a.user_id === uid);
+    const back = apps.find(a => mineHelp(a.id));
+    const todo = apps.find(a => !mineHelp(a.id));
+    const s = back ? ['내가 돕는 중', 'on'] : todo ? ['아직 안 갚음', 'warn'] : ['올린 앱 없음', 'off'];
+    const btn = !back && todo ? `<a class="btn sm primary" href="/p/${todo.id}/#pm">갚으러 가기</a>` : back ? `<a class="btn sm" href="/p/${back.id}/">${esc(back.title)}</a>` : '';
+    return `<li><b>${esc(nick)}</b><span class="pm-st ${s[1]}">${s[0]}</span>${btn}</li>`;
+  });
+  $('mine').innerHTML = `<h2>내 품앗이</h2><div class="pm-mine-grid">
+    <div><h3>내가 테스트해 주는 앱 <i>${helpRows.filter(x => x.r.status !== 'left').length}</i></h3><ul>${helpRows.length ? helpRows.map(({ r, p }) => { const s = stOf(r); return `<li><b><a href="/p/${p.id}/">${esc(p.title)}</a></b><span class="pm-st ${s[1]}">${s[0]}</span></li>`; }).join('') : '<li class="pm-none">아직 없어요. 아래 앱 중 하나에 참여해 보세요.</li>'}</ul></div>
+    <div><h3>내 앱을 도와준 사람 <i>${helpers.length}</i></h3><ul>${gotRows.length ? gotRows.join('') : `<li class="pm-none">${myPosts?.length ? '아직 없어요.' : '올린 앱이 없어요.'}</li>`}</ul></div></div>`;
+  $('mine').hidden = false;
+}
+let mine = {};
+if (me && rows.length) {
+  const tb = t === 'test' ? 'dz_pm_testers' : 'dz_pm_tries';
+  const { data } = await sb.from(tb).select('post_id' + (t === 'test' ? ',status' : '')).eq('user_id', me.id).in('post_id', rows.map(r => r.id));
+  (data || []).forEach(x => mine[x.post_id] = x.status || 'tried');
+}
+const day = iso => Math.floor((Date.now() - new Date(iso)) / 864e5) + 1;
+const bar = (pct, mark) => `<span class="pm-track"><i style="width:${Math.min(100, pct)}%"></i>${mark ? '<span class="pm-mark" title="구글 기준 12명"></span>' : ''}</span>`;
+$('list').innerHTML = rows.length ? rows.map(r => {
+  const f = r.fields || {}, goal = +f.goal || 20, own = me && me.myIds.includes(r.user_id);
+  const ic = r.images?.[0] ? `<img src="${esc(r.images[0])}" alt="" loading="lazy">` : esc(r.title.slice(0, 1));
+  const head = `<div class="pm-ic">${ic}</div><div><h3><a href="/p/${r.id}/">${esc(r.title)}</a>${r.owner_given >= 5 ? ' <span class="pm-flag">많이 도와줌</span>' : ''}</h3><p>${esc(f.intro || '')}</p>
+    <div class="pm-meta"><span class="who">${esc(r.nickname || '탈퇴한 회원')} · <b>해 줌 ${r.owner_given}</b></span><span>${(f.platforms || [f.platform]).map(x => PLAT[x]).filter(Boolean).join('·')}</span><span>${KD[r.kind] || ''}</span>${r.comment_count ? `<span>댓글 ${r.comment_count}</span>` : ''}</div></div>`;
+  if (t === 'release') {
+    const done = mine[r.id];
+    return `<li class="pm-card">${head}<div class="pm-prog"><div class="pm-row"><span>써 본 사람</span><span></span><b>${r.tries}명</b></div></div>
+      <div class="pm-act">${own ? '<span class="pm-done">내가 올린 앱이에요</span>' : done ? '<span class="pm-done">써 봤어요 남김</span>' : `<a class="btn primary" href="/p/${r.id}/#pm">써 보기</a>`}<a class="btn" href="/p/${r.id}/">자세히</a></div></li>`;
+  }
+  const n = r.testers, st = mine[r.id];
+  const dayTxt = r.full_at ? (day(r.full_at) > 14 ? '14일 채움' : `12명 찬 지 ${day(r.full_at)}일째 / 14일`) : '12명이 차면 14일을 세요';
+  const left = n < 12 ? `구글 기준까지 ${12 - n}명` : n < goal ? `안전선까지 ${goal - n}명` : '여유 모집 중';
+  const act = own ? '<span class="pm-done">내가 올린 앱이에요</span>'
+    : st === 'confirmed' ? '<span class="pm-done">참여 확인됨 · 14일 동안 지우지 마세요</span>'
+    : st === 'joined' ? '<span class="pm-done">참여함 · 앱 주인 확인 기다리는 중</span>'
+    : `<a class="btn primary" href="/p/${r.id}/#pm">테스터로 참여</a>`;
+  return `<li class="pm-card">${head}<div class="pm-prog">
+    <div class="pm-row"><span>테스터</span>${bar(n / goal * 100, goal > 12)}<b>${goal}명 중 ${n}명</b></div>
+    <div class="pm-row"><span>기간</span>${bar(r.full_at ? day(r.full_at) / 14 * 100 : 0)}<b>${esc(dayTxt)}</b></div>
+    <div class="pm-row"><span></span><span class="pm-done">${left}${r.pending ? ` · 확인 기다리는 사람 ${r.pending}명` : ''}</span><span></span></div></div>
+    <div class="pm-act">${act}<a class="btn" href="/p/${r.id}/">자세히</a></div></li>`;
+}).join('') : `<li class="pm-empty">${t === 'test' ? '아직 테스터를 구하는 앱이 없어요. 첫 번째로 올려 보세요.' : '아직 올라온 앱이 없어요.'}<br><a class="btn primary sm" style="margin-top:16px" href="/pumasi-write/">내 앱 올리기</a></li>`;
+// 목표가 12명이 아닐 때 구글 기준 눈금 위치를 앱마다 맞춤
+document.querySelectorAll('.pm-card').forEach((li, i) => { const g = +(rows[i].fields?.goal) || 20; li.querySelectorAll('.pm-mark').forEach(m => m.style.left = (12 / g * 100) + '%'); });
+if (me) myBoard(me);
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

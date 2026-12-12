@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta name="naver-site-verification" content="e4cf7a40cf9592dad99cefadfb11b8b71e7b92c5">
+<meta name="google-site-verification" content="n7zgsTEcLJQFrreBor_xcFvvMUsZz3rs6dvDCfDy3mg">
+<meta name="google-site-verification" content="Jer_ro32-Zw5HUXUdWq5CLgLsNF5xbbPMFnnJd1ng08">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구글 비공개 테스트 테스터 12명 품앗이 - 디엘존 DLZONE</title>
+<meta name="description" content="AI로 앱·게임을 만드는 1인 개발자가 구글 플레이 비공개 테스트 12명·14일 테스터를 서로 채워 주고, 출시한 앱을 써 봐 주는 품앗이 커뮤니티입니다. 게임 무료 소스, AI 도구 노하우, 공모전 소식도 나눕니다.">
+<link rel="canonical" href="https://dlnet.kr/"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="구글 비공개 테스트 테스터 12명 품앗이 - 디엘존 DLZONE">
+<meta property="og:description" content="AI로 앱·게임을 만드는 1인 개발자가 구글 플레이 비공개 테스트 12명·14일 테스터를 서로 채워 주고, 출시한 앱을 써 봐 주는 품앗이 커뮤니티입니다. 게임 무료 소스, AI 도구 노하우, 공모전 소식도 나눕니다.">
+<meta property="og:url" content="https://dlnet.kr/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "디엘존 DLZONE", "alternateName": ["디엘존", "DLZONE"], "url": "https://dlnet.kr/", "description": "AI로 앱·게임을 만드는 1인 개발자가 구글 플레이 비공개 테스트 12명·14일 테스터를 서로 채워 주고, 출시한 앱을 써 봐 주는 품앗이 커뮤니티입니다. 게임 무료 소스, AI 도구 노하우, 공모전 소식도 나눕니다.", "inLanguage": "ko", "potentialAction": {"@type": "SearchAction", "target": "https://dlnet.kr/search/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "디엘존 DLZONE", "url": "https://dlnet.kr/", "logo": "https://dlnet.kr/icon-512.png", "email": "dlzone.kr@gmail.com"}]</script>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+<script defer src="/board.js?v=51302852"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/" aria-current="page">홈</a><a href="/pumasi/">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap hm">
+  <p class="bye" id="bye" hidden>탈퇴가 끝났습니다. 그동안 디엘존을 이용해 주셔서 감사합니다.</p>
+
+  <section class="hx" aria-label="앱 체험 품앗이 시작하기">
+    <div class="hx-main">
+      <small id="helloSmall"></small>
+      <h1>테스터 <em>12명·14일</em>,<br>여기서 서로 채웁니다</h1>
+      <p>구글 플레이에 앱을 내려면 비공개 테스트에 12명이 14일 동안 참여해야 합니다. 남의 앱을 테스트해 주면 내 앱이 목록 위로 올라가 테스터가 모입니다.</p>
+      <div class="hx-btns"><a class="hx-b1" href="/pumasi-write/">내 앱 테스터 구하기</a><a class="hx-b2" href="/pumasi/">남의 앱 테스트하기</a></div>
+      <p class="hx-free">첫 앱은 조건 없이 바로 올릴 수 있어요 · 무료</p>
+      <a class="hx-login" id="helloLogin" href="/login/">처음이면 카카오·네이버·구글·애플로 시작하기 ›</a>
+      <div class="side-me" id="sideMe" hidden></div>
+    </div>
+    <ol class="hx-steps">
+      <li><a href="/pumasi-write/"><b>1</b><span><strong>내 앱 올리기</strong><small>비공개 테스트 참여 링크와 구글 그룹 주소</small></span></a></li>
+      <li><a href="/pumasi/"><b>2</b><span><strong>남의 앱 테스트하기</strong><small>그룹 가입 → 설치 → 참여하기 순서대로</small></span></a></li>
+      <li><a href="/pumasi/"><b>3</b><span><strong>12명 채우고 출시</strong><small>도와준 만큼 내 앱이 위로 올라가요</small></span></a></li>
+    </ol>
+  </section>
+
+  <nav class="hx-quick" aria-label="바로 가기">
+    <a href="/promo/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>출시 앱 써 보기</a>
+    <a href="/free/?ptype=tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>개발 노하우·무료 소스</a>
+    <a href="/free/?ptype=contest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>마감 임박 공모전</a>
+    <a href="/write/?board=free&amp;ptype=ask"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>막힌 것 질문하기</a>
+  </nav>
+
+  <section class="hm-sec pmh">
+    <div class="hm-sh"><h2><a href="/pumasi/">지금 테스터 구하는 앱</a></h2><p>구글 비공개 테스트 12명·14일, 여기서 서로 채워요</p><a class="more" href="/pumasi/">전체 ›</a></div>
+    <ul class="pmh-list" id="hPm"></ul>
+  </section>
+
+  <section class="hm-sec" id="hGuideSec" hidden>
+    <div class="hm-sh"><h2>처음이라면 이 글부터</h2><p>구글 플레이 출시까지, 실제 화면으로 정리했어요</p></div>
+    <ol class="hm-guide" id="hGuide"></ol>
+  </section>
+
+  <section class="hm-sec pmh" id="hRelSec">
+    <div class="hm-sh"><h2><a href="/promo/">내 앱 홍보, 써 봐 주세요</a></h2><p>써 보고 한 줄 의견을 남기면 내 앱도 위로 올라가요</p><a class="more" href="/promo/">전체 ›</a></div>
+    <ul class="pmh-list" id="hRel"></ul>
+  </section>
+
+
+  
+
+  <div class="hm-sec hm-three">
+    <section><div class="hm-sh"><h2><a href="/free/">자유게시판 새 글</a></h2><a class="more" href="/free/">더보기 ›</a></div><ul class="hm-list" id="hFree"></ul></section>
+    <section><div class="hm-sh"><h2><a href="/free/?ptype=contest">마감 임박 공모전</a></h2><a class="more" href="/free/?ptype=contest">더보기 ›</a></div><ul class="hm-list hm-contest" id="hContest"></ul></section>
+    <section><div class="hm-sh"><h2><a href="/free/?ptype=tip">개발 노하우·무료 소스</a></h2><a class="more" href="/free/?ptype=tip&sort=top">더보기 ›</a></div><ul class="hm-list" id="hKnow"></ul></section>
+  </div>
+</main>
+<script type="module">
+if (new URLSearchParams(location.search).has('bye')) $('bye').hidden = false;
+const { me } = await DZ;
+
+// 로그인한 회원: 시작 버튼 대신 내 레벨·출석체크 (#sideMe 는 dz.js 가 먼저 채움)
+if (me && !me.needs_join) {
+  $('helloSmall').textContent = `${(me.as || me).nickname}님, 반가워요`;
+  $('helloLogin').hidden = true;
+}
+
+const row = (p, pre = '') => `<li><a href="/p/${p.id}/">${pre ? `<span class="p">${esc(pre)}</span>` : ''}<span class="t">${esc(p.title)}</span>${p.comment_count ? `<span class="c" data-cmts title="댓글 보기">[${p.comment_count}]</span>` : ''}${isNew(p.created_at) ? '<span class="n">N</span>' : ''}<span class="v">조회 ${p.view_count ?? 0}</span><span class="d">${ago(p.created_at)}</span></a></li>`;
+const none = (msg, href, label) => `<li><span class="none">${msg}${href ? `<a href="${href}">${label}</a>` : ''}</span></li>`;
+['hFree', 'hContest', 'hKnow'].forEach(k => $(k).innerHTML = skeleton(5));
+const base = q => me?.hide_ai ? q.eq('by_ai', false) : q;
+const since = new Date(Date.now() - 14 * 864e5).toISOString();
+sb.rpc('dz_pm_list', { p_ptype: 'release', p_limit: 4 }).then(({ data }) => {
+  const rows = data || [];
+  $('hRel').innerHTML = rows.length ? rows.map(r => `<li><a href="/p/${r.id}/"><span class="pmh-ic">${r.images?.[0] ? `<img src="${esc(r.images[0])}" alt="" loading="lazy">` : esc(r.title.slice(0, 1))}</span><span class="pmh-t"><b>${esc(r.title)}</b><small>${esc(r.fields?.intro || '')}</small></span><span class="pmh-n"><b>${r.tries}</b>명 써 봄</span></a></li>`).join('')
+    : '';
+  $('hRelSec').hidden = !rows.length;  // 빈 칸은 숨김
+});
+// 처음이라면 이 글부터: 플레이 안내 글(fields.guide)
+sb.from('dz_posts').select('id,title').not('fields->>guide', 'is', null).eq('author_deleted', false).is('hidden_reason', null).order('id').limit(8).then(({ data }) => {
+  if (!data?.length) return;
+  $('hGuide').innerHTML = data.map((p, i) => `<li><a href="/p/${p.id}/"><b>${i + 1}</b><span>${esc(p.title)}</span></a></li>`).join('');
+  $('hGuideSec').hidden = false;
+});
+sb.rpc('dz_pm_list', { p_ptype: 'test', p_limit: 4 }).then(({ data }) => {
+  const rows = data || [];
+  $('hPm').innerHTML = rows.length ? rows.map(r => { const g = +(r.fields?.goal) || 20;
+    return `<li><a href="/p/${r.id}/"><span class="pmh-ic">${r.images?.[0] ? `<img src="${esc(r.images[0])}" alt="" loading="lazy">` : esc(r.title.slice(0, 1))}</span><span class="pmh-t"><b>${esc(r.title)}</b><small>${esc(r.fields?.intro || '')}</small></span><span class="pmh-n"><b>${r.testers}</b>/${g}명</span><span class="pmh-tr"><i style="width:${Math.min(100, r.testers / g * 100)}%"></i></span></a></li>`; }).join('')
+    : '<li class="pmh-first"><span class="pmh-ic" aria-hidden="true">+</span><span class="pmh-t"><b>첫 번째 자리가 비어 있어요</b><small>지금 올리면 이 목록 맨 위에 보입니다. 테스터가 들어올 때마다 숫자가 올라가요.</small></span><span class="pmh-n"><b>0</b>/12명</span><a class="btn primary" href="/pumasi-write/">내 앱 올리기</a></li>';
+});
+const [fr, kn, qq] = await Promise.all([
+  base(sb.from('dz_posts').select(LIST_COLS).eq('board', 'free').neq('ptype', 'contest').eq('author_deleted', false)).order('id', { ascending: false }).limit(6),
+  base(sb.from('dz_posts').select(LIST_COLS).eq('board', 'free').eq('ptype', 'tip').eq('author_deleted', false)).order('view_count', { ascending: false }).order('id', { ascending: false }).limit(6),
+  sb.from('dz_posts').select(LIST_COLS).eq('board', 'free').eq('ptype', 'contest').eq('author_deleted', false).is('hidden_reason', null).gte('fields->>deadline', new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' })).order('fields->>deadline', { ascending: true }).limit(6),  // 공모전: 마감 안 지난 것, 임박순
+]);
+
+// 메인 큰 칸 기준 (자동 넘김, 최대 5장): 운영자가 글 화면에서 '메인에 걸기'를 누른 글만 (fields.featured), 사진이 있어야 함.
+// 그 밖의 글은 큰 칸에 나오지 않음 (아래 '새로 올라온 창작물'에는 최신순으로 나옴)
+const picked = [];  // 2026-12-08: 개발자 홈으로 바꾸며 큰 슬라이드(작품)는 뺌. 되살리려면 아래 줄 주석을 풀기
+/* const { data: picked } = await sb.from('dz_posts').select(LIST_COLS + ',fields').eq('fields->>featured', 'true')
+  .eq('author_deleted', false).is('hidden_reason', null).order('id', { ascending: false }).limit(5); */
+const heroPosts = (picked || []).filter(p => p.images?.[0]);
+const slides = heroPosts.map(p => {
+  if (p.ptype !== 'show' && p.images.length >= 2) { const c = p.fields?.captions || [];
+    return `<a class="slide is-vs" href="/p/${p.id}/"><span class="vs"><img src="${esc(p.images[0])}" alt=""><b>${esc(c[0] || '기본')}</b></span><span class="vs"><img src="${esc(p.images[1])}" alt=""><b>${esc(c[1] || '바꾼 뒤')}</b></span><div class="hm-cap"><small>노하우 · 같은 AI, 다른 프롬프트</small><h2>${esc(p.title)}</h2></div></a>`; }
+  return `<a class="slide" href="/p/${p.id}/"><img src="${esc(p.images[0])}" alt=""><div class="hm-cap"><small>${esc(PTYPE[p.ptype] || '')}</small><h2>${esc(p.title)}</h2><span class="hm-who">${avatar(p.author, 20)}${esc(p.author?.nickname || '탈퇴한 회원')}</span></div></a>`;
+});
+if (slides.length) {
+  $('hero').classList.remove('solo');
+  const box = $('feat');
+  box.hidden = false;
+  box.innerHTML = slides.join('') + (slides.length > 1 ? `<div class="hm-nav"><button type="button" data-go="-1" aria-label="이전">‹</button><span id="slideNo">1 / ${slides.length}</span><button type="button" data-go="1" aria-label="다음">›</button></div>` : '');
+  const els = [...box.querySelectorAll('.slide')];
+  let cur = 0, timer = null;
+  const show = i => { cur = (i + els.length) % els.length; els.forEach((el, j) => el.classList.toggle('on', j === cur)); if ($('slideNo')) $('slideNo').textContent = `${cur + 1} / ${els.length}`; };
+  const play = () => { clearInterval(timer); if (els.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 5000); };
+  box.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); show(cur + +b.dataset.go); play(); } };
+  box.onmouseenter = () => clearInterval(timer); box.onmouseleave = play;
+  box.addEventListener('focusin', () => clearInterval(timer));
+  show(0); play();
+}
+$('hFree').innerHTML = (fr.data || []).map(p => row(p, PTYPE[p.ptype])).join('') || none('아직 글이 없어요.', '/write/', '글쓰기');
+$('hKnow').innerHTML = (kn.data || []).map(p => row(p)).join('') || none('아직 글이 없어요.');
+$('hContest').innerHTML = (qq.data || []).map(p => row(p, dday(p.deadline))).join('') || none('지금 접수 중인 공모전이 없어요.');
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

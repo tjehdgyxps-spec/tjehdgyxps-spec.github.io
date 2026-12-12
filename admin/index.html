@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운영 - 디엘존</title>
+<meta name="description" content="디엘존 운영자 화면">
+<meta name="robots" content="noindex"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="운영 - 디엘존">
+<meta property="og:description" content="디엘존 운영자 화면">
+<meta property="og:url" content="https://dlnet.kr/admin/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+<script defer src="/board.js?v=51302852"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap admin" id="page" hidden>
+  <div class="b-head"><div><h1 class="pg-title">운영</h1><p class="lead">신고는 긴급 24시간, 일반 72시간 안에 확인합니다. 모든 조치는 운영 기록에 남습니다.</p></div></div>
+  <section class="today" id="today">
+    <h2 class="sec-title">오늘 현황 <small id="todayDate"></small></h2>
+    <ul class="todo" id="todo"></ul>
+    <div class="kpi" id="kpi"></div>
+    <figure class="trend"><figcaption>최근 14일 방문자 <small>막대 위 숫자 = 그날 새 회원</small></figcaption><div class="bars" id="bars"></div></figure>
+    <div class="two-col">
+      <div><h3 class="sub-h">오늘 어디서 들어왔나</h3><ul class="rank" id="refs"></ul></div>
+      <div><h3 class="sub-h">오늘 많이 본 화면</h3><ul class="rank" id="pages"></ul></div>
+    </div>
+    <h3 class="sub-h">최근 이틀 새로 올라온 그림 <small id="picN"></small></h3>
+    <ul class="pics" id="pics"></ul>
+    <h3 class="sub-h">최근 이틀 새 회원</h3>
+    <p class="newbies" id="newbies"></p>
+  </section>
+  <h2 class="sec-title" style="margin-top:40px">처리할 일</h2>
+  <dl class="stats" id="stats"></dl>
+  <nav class="subnav" aria-label="운영 메뉴" style="padding-top:18px">
+    <a href="#reports">신고</a><a href="#rights">권리 침해 신고</a><a href="#appeals">이의 제기</a><a href="#users">회원 제재</a><a href="#tools">도구 신청</a><a href="#log">운영 기록</a>
+  </nav>
+
+  <section class="sec" id="reports">
+    <h2 class="sec-title">처리할 신고 <small>긴급 사유가 먼저, 오래된 순</small></h2>
+    <ul class="adm-list" id="repList"></ul>
+  </section>
+  <section class="sec" id="rights">
+    <h2 class="sec-title">권리 침해 신고 <small>요건을 갖췄으면 사람 수와 관계없이 바로 가립니다</small></h2>
+    <ul class="adm-list" id="rightList"></ul>
+  </section>
+  <section class="sec" id="appeals">
+    <h2 class="sec-title">이의 제기 <small>처음 판단하지 않은 사람이 맡는 것이 원칙입니다</small></h2>
+    <ul class="adm-list" id="appealList"></ul>
+  </section>
+  <section class="sec" id="users">
+    <h2 class="sec-title">회원 제재</h2>
+    <form class="adm-find" id="findForm"><input class="input" id="findQ" placeholder="닉네임 일부"><button class="btn" type="submit">찾기</button></form>
+    <ul class="adm-list" id="userList"></ul>
+  </section>
+  <section class="sec" id="tools">
+    <h2 class="sec-title">도구 신청</h2>
+    <ul class="adm-list" id="toolReqList"></ul>
+  </section>
+  <section class="sec" id="log">
+    <h2 class="sec-title">운영 기록 <small>최근 50건</small></h2>
+    <ul class="rows" id="logList"></ul>
+  </section>
+  <p class="msg" id="msg" role="status" style="position:sticky;bottom:70px"></p>
+</main>
+<script type="module">
+const { me } = await DZ;
+if (!me || me.role !== 'admin') { document.querySelector('main').outerHTML = '<main class="wrap narrow"><div class="pg-head"><h1 class="pg-title">운영</h1><p class="lead">운영자만 볼 수 있는 화면입니다.</p></div></main>'; }
+else {
+  $('page').hidden = false;
+  const ok = (t) => say($('msg'), t, true), bad = e => say($('msg'), errText(e));
+  const REASON = { spam: '스팸', abuse: '욕설/비방', privacy: '개인정보', copyright: '저작권', deepfake: '딥페이크', child: '아동·청소년', malware: '악성 링크', false_info: '허위정보', offtopic: '게시판 안 맞음', other: '기타' };
+  const URGENT = ['deepfake', 'child', 'privacy', 'malware'];
+  const hours = iso => Math.round((Date.now() - new Date(iso)) / 3600e3);
+
+  const stats = async () => {
+    const { data: s } = await sb.rpc('dz_admin_stats');
+    if (!s) return;
+    $('stats').innerHTML = [['회원', s.members], ['오늘 글', s.posts_today], ['오늘 댓글', s.comments_today], ['처리할 신고', s.reports_open, s.reports_open],
+      ['그중 긴급', s.urgent_open, s.urgent_open], ['가려진 글·댓글', s.hidden], ['권리 침해 신고', s.rights_open, s.rights_open], ['이의 제기', s.appeals_open, s.appeals_open],
+      ['도구 신청', s.tool_requests], ['이용 제한 중', s.suspended]].map(([k, v, warn]) => `<div${warn ? ' class="warn"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  };
+
+  // ── 오늘 현황: 방문자·회원·새 그림·할 일
+  const daily = async () => {
+    const [{ data: d, error }, { data: s }] = await Promise.all([sb.rpc('dz_admin_daily'), sb.rpc('dz_admin_stats')]);
+    $('todayDate').textContent = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' }) + ' · 한국 시간 0시 기준';
+    if (error || !d) { $('kpi').innerHTML = `<p class="hint">현황을 불러오지 못했어요. ${esc(error?.message || '')}</p>`; return; }
+    const diff = (a, b) => { const x = a - b; return x === 0 ? '어제와 같음' : `어제보다 ${x > 0 ? '▲' : '▼'} ${Math.abs(x)}`; };
+    const box = (k, v, sub = '', hot = false) => `<div class="k${hot ? ' hot' : ''}"><span>${k}</span><b>${Number(v).toLocaleString()}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    $('kpi').innerHTML = box('투데이 (방문자)', d.today, diff(d.today, d.yesterday), true)
+      + box('오늘 조회수', d.pv_today, d.today ? `1명당 ${(d.pv_today / d.today).toFixed(1)}쪽` : '')
+      + box('오늘 새 회원', d.joins_today, `7일 동안 ${d.joins_7d}명`, d.joins_today > 0)
+      + box('전체 회원', d.members, d.today_members ? `오늘 로그인해서 온 회원 ${d.today_members}명` : '')
+      + box('오늘 글', d.posts_today, `DL 회원(AI) 글 ${d.ai_posts_today}개 따로`)
+      + box('오늘 댓글', d.comments_today) + box('오늘 추천', d.votes_today);
+    // 오늘 할 일: 숫자가 있으면 바로 가는 링크로
+    const todo = [];
+    if (s?.urgent_open) todo.push(`<a href="#reports"><b>긴급 신고 ${s.urgent_open}건</b> · 24시간 안에 처리</a>`);
+    if (s?.reports_open - (s?.urgent_open || 0) > 0) todo.push(`<a href="#reports">일반 신고 ${s.reports_open - s.urgent_open}건 · 72시간 안에</a>`);
+    if (s?.rights_open) todo.push(`<a href="#rights">권리 침해 신고 ${s.rights_open}건</a>`);
+    if (s?.appeals_open) todo.push(`<a href="#appeals">이의 제기 ${s.appeals_open}건</a>`);
+    if (d.q_waiting) todo.push(`<a href="/question/">3시간 넘게 답이 없는 질문 ${d.q_waiting}개 · 먼저 답해 주면 다시 와요</a>`);
+    if (s?.tool_requests) todo.push(`<a href="#tools">도구 신청 ${s.tool_requests}건</a>`);
+    // 하루 두 번 꺼내 가므로 2개 = 1일치. 3일치 미만이면 경고
+    const qDays = Math.floor(d.queue_left / 2);
+    if (qDays < 3) todo.push(`<span><b>자동 글 대기열 ${d.queue_left}개(약 ${qDays}일치)</b> · 3일치도 안 남았어요. 비면 DL 회원 글이 안 올라가요</span>`);
+    const qInfo = qDays < 3 ? '' : `<li><span>자동 글 대기열 ${d.queue_left}개(약 ${qDays}일치)</span></li>`;
+    if (!d.new_pics.length) todo.push(`<span>이틀 동안 새 그림이 없어요 · 작품 하나 올려 보세요</span>`);
+    $('todo').innerHTML = (todo.length ? todo.map(t => `<li>${t}</li>`).join('') : '<li class="ok">지금 급하게 할 일은 없어요.</li>') + qInfo;
+    // 14일 막대
+    const max = Math.max(1, ...d.days.map(x => x.v));
+    $('bars').innerHTML = d.days.map((x, i) => `<div class="bar${i === d.days.length - 1 ? ' now' : ''}" title="${x.day} · 방문 ${x.v} · 조회 ${x.pv} · 새 회원 ${x.join} · 글 ${x.post}">
+      <em>${x.join ? '+' + x.join : ''}</em><i style="height:${Math.max(2, x.v / max * 100)}%"></i><b>${x.v}</b><span>${+x.day.slice(8)}일</span></div>`).join('');
+    const rank = (rows, label) => rows.length ? rows.map(r => `<li><span class="t">${label(r)}</span><b>${r.n}</b></li>`).join('') : '<li class="hint">아직 기록이 없어요.</li>';
+    const PAGE = { '/': '첫 화면', '/creation/': 'AI 창작물 목록', '/knowhow/': '프롬프트/노하우', '/free/': '자유게시판', '/question/': '질문', '/tools/': 'AI 도구 사전', '/best/': '베스트', '/write/': '글쓰기', '/login/': '로그인', '/join/': '가입' };
+    $('refs').innerHTML = rank(d.refs, r => esc(r.ref));
+    $('pages').innerHTML = rank(d.pages, r => r.title ? `<a href="${esc(r.path)}">${esc(r.title)}</a>` : esc(PAGE[r.path] || r.path));
+    $('picN').textContent = d.new_pics.length ? `${d.new_pics.length}개` : '';
+    $('pics').innerHTML = d.new_pics.length ? d.new_pics.map(p => `<li><a href="/p/?id=${p.id}"><img src="${esc(p.img)}" alt="" loading="lazy">${p.n_img > 1 ? `<i>${p.n_img}장</i>` : ''}</a>
+      <p><b>${esc(p.title)}</b><span>${esc(BOARD[p.board] || '')} · ${esc(p.who)}${p.ai ? ' (AI)' : ''} · ${ago(p.at)} · 추천 ${p.votes} · 댓글 ${p.cmts}</span></p></li>`).join('') : '<li class="hint">없어요.</li>';
+    $('newbies').innerHTML = d.new_members.length ? d.new_members.map(m => `<a href="/u/?id=${m.id}">${esc(m.nickname)}</a> <small>${ago(m.at)}</small>`).join(' · ') + ' <span class="hint">· 첫 글에 댓글 하나 달아 주면 계속 와요</span>' : '<span class="hint">없어요.</span>';
+  };
+
+  // ── 신고: 대상별로 묶어서
+  const reports = async () => {
+    $('repList').innerHTML = skeleton(3);
+    const { data } = await sb.from('dz_reports').select('id,target_type,target_id,reason,detail,counted,created_at,reporter:profiles!dz_reports_reporter_id_fkey(nickname)').eq('status', 'open').order('created_at');
+    const groups = {};
+    for (const r of data || []) (groups[r.target_type + ':' + r.target_id] ||= []).push(r);
+    const keys = Object.keys(groups).sort((a, b) => (groups[b].some(r => URGENT.includes(r.reason)) - groups[a].some(r => URGENT.includes(r.reason))) || (new Date(groups[a][0].created_at) - new Date(groups[b][0].created_at)));
+    const postIds = keys.filter(k => k.startsWith('post')).map(k => +k.split(':')[1]), cmtIds = keys.filter(k => k.startsWith('comment')).map(k => +k.split(':')[1]);
+    const [{ data: ps }, { data: cs }] = await Promise.all([
+      postIds.length ? sb.from('dz_posts').select(`id,title,body,board,hidden_reason,user_id,${AUTHOR}`).in('id', postIds) : { data: [] },
+      cmtIds.length ? sb.from('dz_comments').select('id,post_id,body,hidden_reason,user_id,author:profiles!dz_comments_user_id_fkey(nickname,role,is_ai,founding,avatar_url,exp)').in('id', cmtIds) : { data: [] }]);
+    const find = k => { const [t, i] = k.split(':'); return (t === 'post' ? ps : cs)?.find(x => x.id === +i); };
+    $('repList').innerHTML = keys.map(k => {
+      const rs = groups[k], t = find(k), [type, tid] = k.split(':'), urgent = rs.some(r => URGENT.includes(r.reason));
+      const limit = urgent ? 24 : 72, age = hours(rs[0].created_at), late = age > limit;
+      const link = type === 'post' ? `/p/?id=${tid}` : `/p/?id=${t?.post_id}#c${tid}`;
+      return `<li class="adm${urgent ? ' urgent' : ''}">
+        <p class="adm-top"><b>${urgent ? '긴급 · ' : ''}${type === 'post' ? '글' : '댓글'}</b> <a href="${link}" target="_blank">${esc(t?.title || (t?.body || '(지워진 대상)').slice(0, 60))}</a>
+          <span class="m">${who(t?.author)} · 신고 ${rs.length}건 · ${age}시간 지남 <b class="${late ? 'late' : ''}">${late ? `기한(${limit}시간) 넘김` : `기한까지 ${limit - age}시간`}</b>${t?.hidden_reason ? ' · 가려진 상태' : ''}</span></p>
+        <p class="adm-body">${esc((t?.body || '').slice(0, 280))}</p>
+        <ul class="adm-reps">${rs.map(r => `<li>${esc(REASON[r.reason])}${r.counted ? '' : ' <small>(숫자 제외)</small>'} · ${esc(r.reporter?.nickname || '탈퇴')}${r.detail ? ` · “${esc(r.detail)}”` : ''} <button type="button" class="linkish" data-false="${r.id}">근거 없음</button></li>`).join('')}</ul>
+        <div class="adm-acts">
+          <button type="button" class="btn sm danger" data-res="violation" data-k="${k}">위반 · 삭제</button>
+          <button type="button" class="btn sm" data-res="partial" data-k="${k}">일부 위반 · 수정 요청</button>
+          <button type="button" class="btn sm" data-res="ok" data-k="${k}">위반 아님 · 다시 보이게</button>
+          ${t?.user_id ? `<button type="button" class="btn sm" data-sanction="${t.user_id}" data-nick="${esc(t.author?.nickname || '')}">작성자 제재</button>` : ''}
+        </div></li>`;
+    }).join('') || '<li class="empty">처리할 신고가 없습니다.</li>';
+  };
+  $('repList').onclick = async e => {
+    const d = e.target.dataset;
+    if (d.false) { if (!confirm('이 신고를 근거 없는 신고로 표시할까요? 30일 안에 3회면 신고 기능이 30일 막힙니다.')) return; const { error } = await sb.rpc('dz_mark_false_report', { r_id: +d.false }); error ? bad(error) : (ok('근거 없는 신고로 표시했습니다.'), reports()); }
+    if (d.res) {
+      const [t, id] = d.k.split(':'), label = { violation: '위반으로 삭제', partial: '일부 위반(24시간 수정 요청)', ok: '위반 아님(다시 보이게)' }[d.res];
+      const note = prompt(`${label} 처리합니다. 작성자에게 남길 이유(조항)를 적어 주세요.`, ''); if (note === null) return;
+      const { error } = await sb.rpc('dz_resolve', { ttype: t, tid: +id, outcome: d.res, note: note || null });
+      error ? bad(error) : (ok('처리했습니다. 작성자와 신고자에게 알림이 갔습니다.'), reports(), stats(), log());
+    }
+    if (d.sanction) sanctionPrompt(d.sanction, d.nick);
+  };
+
+  // ── 권리 침해 신고
+  const rights = async () => {
+    const { data } = await sb.from('dz_rights_requests').select('*').in('status', ['open', 'hidden']).order('created_at');
+    const KIND = { copyright: '저작권', defamation: '명예훼손', privacy: '사생활·개인정보', portrait: '초상·목소리', deepfake: '딥페이크' };
+    $('rightList').innerHTML = (data || []).map(r => {
+      const m = r.target_url.match(/[?&]id=(\d+)(?:#c(\d+))?/);
+      const target = m ? (m[2] ? `comment:${m[2]}` : `post:${m[1]}`) : '';
+      return `<li class="adm${r.kind === 'deepfake' ? ' urgent' : ''}">
+        <p class="adm-top"><b>${esc(KIND[r.kind])}</b> <a href="${esc(r.target_url)}" target="_blank">${esc(r.target_url)}</a><span class="m">${esc(r.name)} · ${esc(r.contact)} · ${hours(r.created_at)}시간 전 · ${r.status === 'hidden' ? '가린 상태' : '접수'}</span></p>
+        <p class="adm-body">${esc(r.evidence)}</p>
+        <div class="adm-acts">
+          ${target && r.status === 'open' ? `<button type="button" class="btn sm danger" data-rhide="${r.id}" data-t="${target}">임시로 가리기 (최대 30일)</button>` : ''}
+          <button type="button" class="btn sm" data-rst="done" data-rid="${r.id}">처리 완료</button>
+          <button type="button" class="btn sm" data-rst="restored" data-rid="${r.id}">게시자 소명 · 다시 보이게</button>
+          <button type="button" class="btn sm" data-rst="rejected" data-rid="${r.id}">기각</button>
+        </div></li>`;
+    }).join('') || '<li class="empty">처리할 권리 침해 신고가 없습니다.</li>';
+  };
+  $('rightList').onclick = async e => {
+    const d = e.target.dataset;
+    if (d.rhide) {
+      const [t, id] = d.t.split(':');
+      const r1 = await sb.rpc('dz_admin_hide', { ttype: t, tid: +id, why: '권리 침해 신고', legal: true });
+      if (r1.error) return bad(r1.error);
+      const r2 = await sb.rpc('dz_rights_handle', { r_id: +d.rhide, st: 'hidden' });
+      r2.error ? bad(r2.error) : (ok('가렸습니다. 신고한 분에게 연락처로 결과를 알려 주세요.'), rights(), stats(), log());
+    }
+    if (d.rst) {
+      if (d.rst === 'restored') { const m = e.target.closest('li').querySelector('[data-t]')?.dataset.t; if (m) { const [t, id] = m.split(':'); await sb.rpc('dz_restore', { ttype: t, tid: +id }); } }
+      const { error } = await sb.rpc('dz_rights_handle', { r_id: +d.rid, st: d.rst });
+      error ? bad(error) : (ok('상태를 바꿨습니다.'), rights(), stats(), log());
+    }
+  };
+
+  // ── 이의 제기
+  const appeals = async () => {
+    const { data } = await sb.from('dz_appeals').select('*, author:profiles!dz_appeals_user_id_fkey(nickname,role,is_ai,founding,avatar_url,exp)').eq('status', 'open').order('created_at');
+    $('appealList').innerHTML = (data || []).map(a => `<li class="adm">
+      <p class="adm-top"><b>${a.ref_type === 'sanction' ? '제재' : '신고 결과'}</b> ${who(a.author)} <span class="m">${hours(a.created_at)}시간 전${a.ref_type === 'report' ? ` · <a href="/p/?id=${a.ref_id}" target="_blank">대상 보기</a>` : ''}</span></p>
+      <p class="adm-body">${esc(a.body)}</p>
+      <div class="adm-acts"><button type="button" class="btn sm" data-ap="1" data-aid="${a.id}">받아들이기</button><button type="button" class="btn sm" data-ap="0" data-aid="${a.id}">처음 판단 유지</button></div></li>`).join('')
+      || '<li class="empty">처리할 이의 제기가 없습니다.</li>';
+  };
+  $('appealList').onclick = async e => {
+    const d = e.target.dataset; if (!d.aid) return;
+    const res = prompt('결과 설명 (회원에게 알림으로 갑니다)', ''); if (res === null) return;
+    const { error } = await sb.rpc('dz_appeal_handle', { a_id: +d.aid, accept: d.ap === '1', res });
+    error ? bad(error) : (ok('처리했습니다.'), appeals(), stats(), log());
+  };
+
+  // ── 회원 제재
+  const sanctionPrompt = async (uid, nick) => {
+    const kind = prompt(`${nick}님 제재 종류: warn(경고) · suspend(기간 제한) · permanent(영구) · report_ban(신고 정지)`, 'warn'); if (!kind) return;
+    const days = ['suspend', 'report_ban'].includes(kind) ? +prompt('며칠 동안 제한할까요?', kind === 'report_ban' ? '30' : '7') : null;
+    const rule = prompt('운영정책 조항 (예: 3번 욕설·비방)', ''); if (rule === null) return;
+    const why = prompt('이유 (회원에게 알림으로 갑니다)', ''); if (!why) return;
+    const { error } = await sb.rpc('dz_sanction', { uid, k: kind, p_days: days, rule_ref: rule || null, why });
+    error ? bad(error) : (ok('제재했습니다.'), stats(), log());
+  };
+  $('findForm').onsubmit = async e => {
+    e.preventDefault();
+    const { data } = await sb.rpc('dz_admin_find_user', { n: $('findQ').value.trim() });
+    $('userList').innerHTML = (data || []).map(u => `<li class="adm"><p class="adm-top"><a href="/u/?n=${encodeURIComponent(u.nickname || '')}" target="_blank">${esc(u.nickname || '(닉네임 없음)')}</a>${u.is_ai ? '<span class="b-ai">AI</span>' : ''}
+      <span class="m">가입 ${fmtDate(u.created_at)} · Lv.${level(u.exp)}${u.suspended_until && new Date(u.suspended_until) > new Date() ? ` · <b class="late">제한 중 (${new Date(u.suspended_until).getFullYear() > 3000 ? '영구' : fmtDate(u.suspended_until) + '까지'})</b>` : ''}${u.report_banned_until && new Date(u.report_banned_until) > new Date() ? ' · 신고 정지' : ''}</span></p>
+      <div class="adm-acts"><button type="button" class="btn sm" data-sanction="${u.id}" data-nick="${esc(u.nickname || '')}">제재</button><button type="button" class="btn sm" data-unsan="${u.id}">제한 풀기</button></div></li>`).join('') || '<li class="empty">찾는 회원이 없습니다.</li>';
+  };
+  $('userList').onclick = async e => {
+    const d = e.target.dataset;
+    if (d.sanction) sanctionPrompt(d.sanction, d.nick);
+    if (d.unsan) { const why = prompt('제한을 푸는 이유', ''); if (why === null) return; const { error } = await sb.rpc('dz_unsanction', { uid: d.unsan, why }); error ? bad(error) : (ok('제한을 풀었습니다.'), stats(), log()); }
+  };
+
+  // ── 도구 신청
+  const toolReqs = async () => {
+    const { data } = await sb.from('dz_tool_requests').select('*, author:profiles!dz_tool_requests_user_id_fkey(nickname,role,is_ai,founding,avatar_url,exp)').eq('status', 'open').order('created_at');
+    $('toolReqList').innerHTML = (data || []).map(r => `<li class="adm"><p class="adm-top"><b>${esc(r.name)}</b>${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : ''}<span class="m">${who(r.author)} · ${ago(r.created_at)}</span></p>
+      ${r.note ? `<p class="adm-body">${esc(r.note)}</p>` : ''}
+      <div class="adm-acts"><button type="button" class="btn sm" data-tadd="${r.id}" data-name="${esc(r.name)}" data-url="${esc(r.url || '')}">도구 사전에 추가</button><button type="button" class="btn sm" data-trej="${r.id}">거절</button></div></li>`).join('')
+      || '<li class="empty">도구 신청이 없습니다.</li>';
+  };
+  $('toolReqList').onclick = async e => {
+    const d = e.target.dataset;
+    if (d.tadd) {
+      const slug = prompt('주소에 쓸 영문 이름 (소문자·숫자·-)', d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')); if (!slug) return;
+      const ko = prompt('한글 이름 (선택)', '') ?? '';
+      const cat = prompt(`분류: ${Object.entries(TOOL_CAT).map(([k, v]) => `${k}(${v})`).join(' ')}`, 'chat'); if (!cat) return;
+      const { error } = await sb.rpc('dz_tool_accept', { req: +d.tadd, p_slug: slug, p_name: d.name, p_name_ko: ko, p_cat: cat, p_url: d.url });
+      error ? bad(error) : (ok('추가했습니다. 도구 페이지는 사이트를 다시 만들 때 생깁니다.'), toolReqs(), log());
+    }
+    if (d.trej) { await sb.from('dz_tool_requests').update({ status: 'rejected' }).eq('id', +d.trej); toolReqs(); }
+  };
+
+  // ── 운영 기록
+  const ACT = { auto_hide: '자동 임시 가림', remove: '삭제', resolve: '신고 판단', restore: '다시 보이게', false_report: '근거 없는 신고', sanction: '제재', unsanction: '제재 풀기', hide: '가림', appeal: '이의 제기 처리', tool_add: '도구 추가', rights_hidden: '권리 침해 가림', rights_done: '권리 침해 완료', rights_restored: '권리 침해 복구', rights_rejected: '권리 침해 기각' };
+  const log = async () => {
+    const { data } = await sb.from('dz_mod_log').select('*').order('id', { ascending: false }).limit(50);
+    $('logList').innerHTML = (data || []).map(l => `<li><span class="tag">${esc(ACT[l.action] || l.action)}</span><span class="t">${esc(l.target_type || '')} ${l.target_id ?? ''} ${esc(l.detail?.why || l.detail?.outcome || l.detail?.reason || '')}</span><span class="m">${l.actor_id ? '운영자' : '자동'} · ${ago(l.created_at)}</span></li>`).join('')
+      || '<li class="empty" style="display:block">기록이 없습니다.</li>';
+  };
+  daily(); stats(); reports(); rights(); appeals(); toolReqs(); log();
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

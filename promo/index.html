@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 앱 홍보 - 개발자가 직접 만든 앱·게임 모음 - 디엘존</title>
+<meta name="description" content="개인 개발자가 출시한 앱과 게임을 한눈에. 받아서 써 보고 한 줄 의견을 남겨 주세요">
+<link rel="canonical" href="https://dlnet.kr/promo/"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="내 앱 홍보 - 개발자가 직접 만든 앱·게임 모음 - 디엘존">
+<meta property="og:description" content="개인 개발자가 출시한 앱과 게임을 한눈에. 받아서 써 보고 한 줄 의견을 남겨 주세요">
+<meta property="og:url" content="https://dlnet.kr/promo/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+</head>
+<body data-tab="promo">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/">앱 체험 품앗이</a><a href="/promo/" aria-current="page">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<style>
+.pr-head { margin-top: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.pr-head h1 { margin: 0 0 8px; font: 600 24px/1.35 "Paperlogy", "NanumSquare", sans-serif; letter-spacing: -.4px; }
+.pr-head p { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.7; }
+.pr-filter { display: flex; gap: 8px; margin: 24px 0 16px; flex-wrap: wrap; }
+.pr-filter a { padding: 8px 14px; border-radius: 999px; background: var(--panel2); color: var(--ink2); font-size: 14px; font-weight: 600; }
+.pr-filter a[aria-current] { background: var(--ink); color: var(--page); }
+.pr-filter a i { font-style: normal; margin-left: 4px; opacity: .6; font-size: 12px; }
+.pr-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pr-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel, transparent); }
+.pr-shot { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--panel2); overflow: hidden; }
+.pr-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease-out; }
+.pr-card:hover .pr-shot img { transform: scale(1.03); }
+.pr-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; flex: 1; }
+.pr-top { display: flex; gap: 12px; align-items: center; }
+.pr-ic { width: 44px; height: 44px; flex: none; border-radius: 10px; overflow: hidden; background: var(--panel2); display: grid; place-items: center; font-weight: 800; }
+.pr-ic img { width: 100%; height: 100%; object-fit: cover; }
+.pr-top h3 { margin: 0; font-size: 16px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-top h3 a { color: var(--ink); }
+.pr-top small { display: block; color: var(--ink3); font-size: 12.5px; margin-top: 2px; }
+.pr-intro { margin: 0; color: var(--ink2); font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.2em; }
+.pr-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.pr-tags span { padding: 3px 8px; border-radius: 6px; background: var(--panel2); color: var(--ink2); font-size: 12px; font-weight: 600; }
+.pr-act { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+.pr-act .btn { flex: 1; justify-content: center; }
+.pr-empty { grid-column: 1 / -1; padding: 48px 16px; text-align: center; color: var(--ink2); background: var(--panel2); border-radius: 12px; line-height: 1.8; }
+@media (max-width: 900px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pr-grid { grid-template-columns: 1fr; } .pr-head .btn { width: 100%; justify-content: center; } }
+</style>
+<main class="wrap">
+  <section class="pr-head">
+    <div>
+      <h1>내 앱 홍보</h1>
+      <p>개인 개발자가 직접 만들어 출시한 앱과 게임이에요. 받아서 써 보고 한 줄 의견을 남겨 주세요.</p>
+    </div>
+    <a class="btn primary" href="/pumasi-write/?t=release">내 앱 홍보하기</a>
+  </section>
+  <nav class="pr-filter" aria-label="종류" id="filter"></nav>
+  <ul class="pr-grid" id="grid"><li class="pr-empty">불러오는 중…</li></ul>
+</main>
+<script type="module">
+const KD = { software: '앱', game: '게임', webapp: '웹 서비스' }, PLAT = { android: '안드로이드', ios: '아이폰', web: '웹' };
+const k = new URLSearchParams(location.search).get('k');
+const kind = KD[k] ? k : '';
+const { data } = await sb.rpc('dz_pm_list', { p_ptype: 'release' });
+const all = data || [];
+const n = x => all.filter(r => !x || r.kind === x).length;
+$('filter').innerHTML = [['', '전체'], ...Object.entries(KD)].map(([v, t]) =>
+  `<a href="/promo/${v ? '?k=' + v : ''}"${v === kind ? ' aria-current="page"' : ''}>${t}<i>${n(v)}</i></a>`).join('');
+const rows = all.filter(r => !kind || r.kind === kind);
+$('grid').innerHTML = rows.length ? rows.map(r => {
+  const f = r.fields || {}, img = r.images || [];
+  const plats = (f.platforms || [f.platform]).filter(Boolean).map(x => PLAT[x]).filter(Boolean);
+  const shot = img[1] || img[0];
+  const get = f.store_url ? `<a class="btn primary sm" href="${esc(f.store_url)}" target="_blank" rel="noopener">받기</a>` : '';
+  const site = f.site_url ? `<a class="btn sm${get ? '' : ' primary'}" href="${esc(f.site_url)}" target="_blank" rel="noopener">사이트</a>` : '';
+  return `<li class="pr-card">
+    ${shot ? `<a class="pr-shot" href="/p/${r.id}/"><img src="${esc(shot)}" alt="${esc(r.title)} 화면" loading="lazy"></a>` : ''}
+    <div class="pr-body">
+      <div class="pr-top"><div class="pr-ic">${img[0] ? `<img src="${esc(img[0])}" alt="" loading="lazy">` : esc(r.title.slice(0, 1))}</div>
+        <div style="min-width:0"><h3><a href="/p/${r.id}/">${esc(r.title)}</a></h3><small>${esc(r.nickname || '탈퇴한 회원')} · ${r.tries}명 써 봄</small></div></div>
+      <p class="pr-intro">${esc(f.intro || '')}</p>
+      <div class="pr-tags">${[KD[r.kind], ...plats].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <div class="pr-act">${get}${site}<a class="btn sm" href="/p/${r.id}/">자세히</a></div>
+    </div></li>`;
+}).join('') : `<li class="pr-empty">${kind ? `아직 올라온 ${KD[kind]}이 없어요.` : '아직 올라온 앱이 없어요.'}<br>출시한 앱이 있다면 첫 번째로 소개해 보세요.<br><a class="btn primary sm" style="margin-top:16px" href="/pumasi-write/?t=release">내 앱 홍보하기</a></li>`;
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

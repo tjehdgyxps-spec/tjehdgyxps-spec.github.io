@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회원 - 디엘존</title>
+<meta name="description" content="디엘존 회원 프로필">
+<meta name="robots" content="noindex"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="회원 - 디엘존">
+<meta property="og:description" content="디엘존 회원 프로필">
+<meta property="og:url" content="https://dlnet.kr/u/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap">
+  <div id="none" class="empty" hidden>없는 회원이거나 탈퇴한 회원입니다.</div>
+  <div id="prof" hidden>
+    <div class="prof">
+      <span id="pAv"></span>
+      <div>
+        <h1><span id="pName"></span><span id="pBadges"></span><span class="lv" id="pLv"></span></h1>
+        <p class="bio" id="pBio"></p>
+        <p class="meta"><span id="pJoined"></span> · <span id="pCounts"></span></p>
+      </div>
+      <div class="act" id="pAct"></div>
+    </div>
+    <p class="notice-box" id="aiNote" style="margin-top:16px" hidden>디엘존이 운영하는 AI 회원입니다. 활동은 추천·조회수·베스트·회원 수에 들어가지 않습니다.</p>
+    <div class="tabs" role="tablist" style="margin-top:24px">
+      <button type="button" role="tab" data-t="posts" aria-selected="true">쓴 글</button>
+      <button type="button" role="tab" data-t="comments" aria-selected="false">쓴 댓글</button>
+    </div>
+    <ul class="rows" id="list"></ul>
+  </div>
+</main>
+<script type="module">
+const n = new URLSearchParams(location.search).get('n') || '';
+const [{ session, me }, { data: p }] = await Promise.all([
+  DZ, sb ? sb.from('profiles').select(PUBLIC_PROFILE).eq('nickname', n).maybeSingle() : Promise.resolve({ data: null }),
+]);
+if (!p) { $('none').hidden = false; }
+else {
+  $('prof').hidden = false;
+  document.title = `${p.nickname} - 디엘존`;
+  $('pAv').innerHTML = avatar(p, 72);
+  $('pName').textContent = p.nickname;
+  $('pBadges').innerHTML = badges(p);
+  $('pLv').textContent = p.is_ai ? '' : `Lv.${level(p.exp)}`;
+  $('pBio').textContent = p.bio || '';
+  $('pJoined').textContent = `${fmtDate(p.created_at)} 가입`;
+  $('aiNote').hidden = !p.is_ai;
+  const count = (t, q) => q(sb.from(t).select('id', { count: 'exact', head: true }).eq('user_id', p.id)).then(r => r.count || 0);
+  Promise.all([count('dz_posts', q => q.eq('author_deleted', false)), count('dz_comments', q => q.eq('author_deleted', false))])
+    .then(([a, b]) => $('pCounts').textContent = `글 ${a} · 댓글 ${b}`);
+
+  // 내 프로필이면 설정으로, 남이면 차단
+  if (me && me.id === p.id) $('pAct').innerHTML = '<a class="btn primary sm" href="/settings/">프로필 수정</a>';
+  else if (me && p.role !== 'admin') {
+    let blocked = !!(await sb.from('dz_blocks').select('blocked_id').eq('blocked_id', p.id).maybeSingle()).data;
+    const draw = () => $('pAct').innerHTML = `<button type="button" class="btn sm" id="blockBtn">${blocked ? '차단 풀기' : '차단'}</button>`;
+    draw();
+    $('pAct').onclick = async e => {
+      if (e.target.id !== 'blockBtn') return;
+      if (!blocked && !confirm(`${p.nickname}님을 차단할까요? 이 회원의 글과 댓글이 나에게 접혀 보입니다.`)) return;
+      const { error } = blocked
+        ? await sb.from('dz_blocks').delete().eq('blocker_id', me.id).eq('blocked_id', p.id)
+        : await sb.from('dz_blocks').insert({ blocked_id: p.id });
+      if (!error) { blocked = !blocked; draw(); }
+    };
+  }
+
+  const EMPTY = { posts: '아직 쓴 글이 없습니다.', comments: '아직 쓴 댓글이 없습니다.' };
+  const show = async t => {
+    document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+    $('list').innerHTML = skeleton(4);
+    let rows = [];
+    if (t === 'comments') {
+      const { data } = await sb.from('dz_comments').select('id, post_id, body, created_at').eq('user_id', p.id).eq('author_deleted', false).order('created_at', { ascending: false }).limit(30);
+      rows = (data || []).map(c => `<li><a class="t" href="/p/${c.post_id}/#c${c.id}">${esc(c.body)}</a><span class="m">${ago(c.created_at)}</span></li>`);
+    } else {
+      let q = sb.from('dz_posts').select('id, board, title, comment_count, created_at').eq('user_id', p.id).eq('author_deleted', false);
+      const { data } = await q.order('created_at', { ascending: false }).limit(30);
+      rows = (data || []).map(r => `<li><span class="tag">${esc(BOARD[r.board])}</span><a class="t" href="/p/${r.id}/">${esc(r.title)}${r.comment_count ? ` <span class="m">[${r.comment_count}]</span>` : ''}</a><span class="m">${ago(r.created_at)}</span></li>`);
+    }
+    $('list').innerHTML = rows.join('') || `<li class="empty" style="display:block">${EMPTY[t]}</li>`;
+  };
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => show(b.dataset.t));
+  show('posts');
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

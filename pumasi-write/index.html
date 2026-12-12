@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>품앗이에 내 앱 올리기 - 디엘존</title>
+<meta name="description" content="구글 비공개 테스트 테스터 모집, 출시한 앱 써 봐 주세요">
+<meta name="robots" content="noindex"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="품앗이에 내 앱 올리기 - 디엘존">
+<meta property="og:description" content="구글 비공개 테스트 테스터 모집, 출시한 앱 써 봐 주세요">
+<meta property="og:url" content="https://dlnet.kr/pumasi-write/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+</head>
+<body data-tab="pumasi">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/" aria-current="page">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<style>
+.pmw .field { margin-top: 24px; }
+.pmw .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pmw .howto { margin-top: 8px; padding: 12px 16px; border-radius: 8px; background: var(--panel2); color: var(--ink2); font-size: 13px; line-height: 1.7; }
+.pmw .howto ol { margin: 4px 0 0; padding-left: 18px; }
+.pmw .pics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pmw .pics figure { position: relative; margin: 0; width: 88px; height: 88px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.pmw .pics img { width: 100%; height: 100%; object-fit: cover; }
+.pmw .pics button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+.pmw .pics figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; text-align: center; }
+.pmw .foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 32px; }
+.pmw .gate { margin-top: 24px; }
+.pw-shot { margin: 12px 0 16px; }
+.pw-copy { margin: 0 0 16px; padding: 14px 16px; border-radius: 10px; background: var(--panel2); border: 2px dashed var(--line); }
+.pw-copy.on { background: #111; border: 2px solid var(--lime); }
+.pw-copy-h { display: block; font-size: 13px; color: var(--ink2); margin-bottom: 8px; }
+.pw-copy.on .pw-copy-h { color: #ccc; } .pw-copy.on .pw-copy-h b { color: var(--lime); }
+.pw-copy-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pw-copy-row code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; background: var(--panel); color: var(--ink3); font-size: 15px; font-weight: 700; word-break: break-all; user-select: all; }
+.pw-copy.on .pw-copy-row code { background: #fff; color: #111; }
+.pw-copy-msg { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink3); }
+.pw-copy.on .pw-copy-msg { color: var(--lime); }
+
+.pw-sub { margin: 0 0 12px; color: var(--ink2); font-size: 14px; line-height: 1.7; }
+.pw-flow { list-style: none; counter-reset: f; margin: 0 0 12px; padding: 0; display: grid; gap: 16px; }
+.pw-flow > li { counter-increment: f; position: relative; padding-left: 32px; }
+.pw-flow > li::before { content: counter(f); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: #111; color: var(--lime); font: 800 12px/22px sans-serif; text-align: center; }
+.pw-flow p { margin: 0; font-size: 15px; line-height: 1.75; }
+.pw-flow small { color: var(--ink3); font-size: 12.5px; }
+.pw-flow .pw-go { margin: 0 2px; vertical-align: middle; }
+.pw-flow .pw-shot { margin: 8px 0 0; }
+.pw-flow .pw-shot img { width: auto; max-width: min(100%, 360px); max-height: 300px; }
+
+.pw-tip { margin: 4px 0 12px; padding: 12px 16px; border-radius: 8px; background: #111; color: #fff; font-size: 14px; line-height: 1.7; }
+.pw-tip b { color: var(--lime); margin-right: 4px; }
+.pw-tip strong, .pw-tip a { color: var(--lime); }
+.pw-tip .pw-ex { display: block; margin-top: 4px; color: #ccc; font-size: 13px; }
+.pw-tip ol { margin: 6px 0; padding-left: 20px; }
+.pw-tip code { background: rgba(255,255,255,.12); color: #fff; padding: 2px 6px; border-radius: 4px; }
+.pw-tip s { opacity: .45; }
+.pw-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.pw-shot figcaption { margin-top: 6px; color: var(--ink3); font-size: 12.5px; }
+.pw-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pw-shots .pw-shot { margin: 0; }
+.pw-shots img { max-height: 460px; object-fit: contain; background: #fff; }
+@media (max-width: 760px) { .pmw .row2 { grid-template-columns: 1fr; } }
+</style>
+<main class="wrap write narrow pmw" id="page" hidden>
+  <div class="pg-head">
+    <h1 class="pg-title" id="pgTitle">품앗이에 내 앱 올리기</h1>
+    <p class="lead">출시 전이면 테스터를 구하고, 출시했으면 내 앱을 홍보합니다. 남의 앱을 도와줄수록 내 앱이 목록 위에 보입니다.</p>
+  </div>
+  <p class="notice-box gate" id="gate" hidden></p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <span class="label">무엇을 구하나요 <em class="need">필수</em></span>
+      <div class="choice">
+        <label><input type="radio" name="ptype" value="test" checked><span>테스터 구해요 (출시 전)</span></label>
+        <label><input type="radio" name="ptype" value="release"><span>내 앱 홍보 (출시한 앱)</span></label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <span class="label">종류 <em class="need">필수</em></span>
+        <div class="choice">
+          <label><input type="radio" name="kind" value="software" checked><span>앱</span></label>
+          <label><input type="radio" name="kind" value="game"><span>게임</span></label>
+          <label><input type="radio" name="kind" value="webapp"><span>웹 서비스</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">어디서 돌아가나요 <em class="need">필수</em> <small class="inline">여러 개 고를 수 있어요</small></span>
+        <div class="choice multi">
+          <label><input type="checkbox" name="platform" value="android" checked><span>안드로이드</span></label>
+          <label><input type="checkbox" name="platform" value="ios"><span>아이폰</span></label>
+          <label><input type="checkbox" name="platform" value="web"><span>웹</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="title">앱 이름 <em class="need">필수</em></label>
+      <input type="text" id="title" class="input" maxlength="80" placeholder="예: 출근길 고양이 키우기">
+    </div>
+    <div class="field">
+      <label for="intro">한 줄 소개 <em class="need">필수</em> <small class="inline">60자까지</small></label>
+      <input type="text" id="intro" class="input" maxlength="60" placeholder="예: 하루 두 번 밥만 주면 되는 방치형 고양이 게임">
+    </div>
+
+    <div class="field">
+      <span class="label">아이콘·스크린샷 <em class="need">필수</em> <small class="inline">첫 장이 목록에 보여요 · 5장까지</small></span>
+      <div class="pics" id="pics"></div>
+      <label class="btn sm" for="imgFile" style="margin-top:8px">사진 추가</label>
+      <input type="file" id="imgFile" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <p class="msg" id="imgMsg" role="status"></p>
+    </div>
+
+    <div data-for="test">
+      <ol class="pw-steps">
+        <li class="pw-step" data-android>
+          <div class="pw-h"><b>1</b><strong>구글 그룹 만들기</strong><span class="pw-ok" id="okGroup" hidden>확인됨</span></div>
+          <p class="pw-sub">테스터 명단이에요. 이 그룹에 가입한 사람이 내 앱 테스터가 됩니다. 이미 만든 그룹이 있으면 5번부터 하세요.</p>
+          <ol class="pw-flow">
+            <li><p><a class="btn sm pw-go" href="https://groups.google.com/my-groups?create-group=1" target="_blank" rel="noopener">구글 그룹 만들기 열기 ↗</a> 를 누르세요. 새 창이 열려요.</p></li>
+            <li><p><strong>그룹 이름</strong>에 앱 이름, <strong>그룹 이메일</strong>에 영어 이름을 쓰고 <strong>다음</strong>을 누르세요.<br><small>"이미 사용 중인 이메일"이 뜨면 뒤에 숫자를 붙이세요. 예: myapp-test-2026</small></p><figure class="pw-shot"><img src="/guide-g1.webp?v=3" alt="첫 화면" width="428" height="551" loading="lazy"></figure></li>
+            <li><p>위 두 칸을 사진처럼 <strong>웹의 모든 사용자에게 공개</strong>, <strong>누구나 가입할 수 있음</strong>으로 바꾸고 <strong>다음</strong>을 누르세요.</p><figure class="pw-shot"><img src="/guide-g2.webp?v=3" alt="두 번째 화면" width="443" height="741" loading="lazy"></figure></li>
+            <li><p>세 번째 화면은 아무것도 안 써도 돼요. 보안문자를 풀고 <strong>그룹 만들기</strong>를 누르세요.</p></li>
+            <li><p>만든 그룹 화면이 열려요. (이미 만든 그룹이면 <a href="https://groups.google.com/my-groups" target="_blank" rel="noopener">내 그룹 목록</a>에서 그룹을 누르세요.)<br>맨 위 <strong>주소창</strong>을 누르고 <code>Ctrl + C</code> 하세요.</p><figure class="pw-shot"><img src="/guide-g3.webp?v=3" alt="그룹 화면" width="560" height="123" loading="lazy"></figure></li>
+            <li><p>아래 칸을 누르고 <code>Ctrl + V</code> 하세요.</p></li>
+          </ol>
+          <input type="text" id="group_url" class="input" aria-label="그룹 링크" inputmode="url" autocomplete="off" placeholder="여기에 Ctrl + V  (https://groups.google.com/g/…)">
+          <p class="pw-msg" id="gMsg" role="status"></p>
+        </li>
+        <li class="pw-step" data-android>
+          <div class="pw-h"><b>2</b><strong>플레이 콘솔에 그룹 넣기</strong></div>
+          <p class="pw-sub">방금 만든 그룹을 내 앱에 연결하는 단계예요.</p>
+          <div class="pw-copy" id="copyBox">
+            <span class="pw-copy-h">플레이 콘솔에 붙여 넣을 <b>내 그룹 이메일</b></span>
+            <div class="pw-copy-row"><code id="gMail">1단계 칸을 채우면 여기에 나와요</code><button type="button" class="btn sm primary" id="copyGroup" disabled>복사</button></div>
+            <span class="pw-copy-msg" id="copyMsg">이 이메일을 먼저 복사해 두고 아래 순서대로 하세요.</span>
+          </div>
+          <ol class="pw-flow">
+            <li><p><a class="btn sm pw-go" href="https://play.google.com/console/" target="_blank" rel="noopener">플레이 콘솔 열기 ↗</a> 를 누르세요.</p></li>
+            <li><p>아래로 내려서 <strong>내 앱</strong>을 누르세요.</p><figure class="pw-shot"><img src="/guide-c00.webp?v=3" alt="앱 목록" width="688" height="250" loading="lazy"></figure></li>
+            <li><p>① 왼쪽 <strong>로켓 모양</strong>(테스트 및 출시)을 누르고, ② <strong>비공개 테스트</strong> 칸의 <strong>alpha</strong> 줄을 누르세요.</p><figure class="pw-shot"><img src="/guide-c0.webp?v=3" alt="테스트 및 출시" width="760" height="596" loading="lazy"></figure></li>
+            <li><p>① 위쪽 <strong>테스터</strong> 탭 → ② <strong>Google 그룹스</strong> 선택 → ③ <strong>이메일 주소</strong> 칸에 <code>Ctrl + V</code> (위 노란 상자에서 복사한 이메일) → ④ 맨 아래 <strong>저장</strong>.<br><small>저장을 안 누르면 테스터 숫자가 안 올라가요.</small></p><figure class="pw-shot"><img src="/guide-c1.webp?v=3" alt="테스터 탭" width="728" height="836" loading="lazy"></figure></li>
+          </ol>
+        </li>
+        <li class="pw-step">
+          <div class="pw-h"><b id="stepJoinNo">3</b><strong>테스트 참여 링크 넣기</strong><span class="pw-ok" id="okJoin" hidden>확인됨</span></div>
+          <ol class="pw-flow" data-android>
+            <li><p>2단계 테스터 화면을 <strong>맨 아래로</strong> 내리세요. <strong>웹에서 참여</strong> 아래 <strong>링크 복사</strong>를 누르세요.</p><figure class="pw-shot"><img src="/guide-c2.webp?v=3" alt="테스트 참여 방법" width="728" height="656" loading="lazy"></figure></li>
+          </ol>
+          <p id="joinHelp" class="pw-sub"></p>
+          <input type="text" id="join_url" class="input" aria-label="테스트 참여 링크" inputmode="url" autocomplete="off" placeholder="여기에 Ctrl + V  (https://play.google.com/apps/testing/…)">
+          <p class="pw-msg" id="jMsg" role="status"></p>
+        </li>
+      </ol>
+      <details class="pw-faq">
+        <summary>자주 막히는 곳</summary>
+        <ul>
+          <li><strong>링크를 눌러도 앱이 안 보여요:</strong> 첫 비공개 테스트 버전이 구글 검토를 통과해 '게시됨'이 되어야 링크가 열립니다. 검토 중이면 조금 기다려 주세요.</li>
+          <li><strong>테스터가 들어왔는데 0명이에요:</strong> 테스터가 그룹에 가입한 계정과 같은 구글 계정으로 링크를 열어야 합니다.</li>
+          <li><strong>14일은 언제부터 세나요:</strong> 비공개 테스트에 참여한 날부터 셉니다. 내부 테스트 기간은 들어가지 않아요.</li>
+          <li><strong>14일이 지나면:</strong> 플레이 콘솔에서 프로덕션 출시 신청을 직접 해야 합니다. 그날 참여 중인 테스터가 12명 이상이어야 해요.</li>
+        </ul>
+      </details>
+      <div class="field">
+        <label for="goal">목표 인원</label>
+        <input type="number" id="goal" class="input" min="12" max="100" value="20" style="max-width:160px">
+        <small>구글 기준은 12명이에요. 중간에 빠지는 사람이 있어 20명을 권해요.</small>
+      </div>
+    </div>
+
+    <div class="field" data-for="release">
+      <label for="store_url">받기 링크 <small class="inline">플레이 스토어·앱 스토어 주소</small></label>
+      <input type="text" id="store_url" class="input" inputmode="url" placeholder="https://play.google.com/store/apps/details?id=…">
+    </div>
+    <div class="field">
+      <label for="site_url">대표 사이트 <small class="inline">선택 · 홈페이지나 웹 버전 주소</small></label>
+      <input type="text" id="site_url" class="input" inputmode="url" placeholder="https://myapp.com">
+    </div>
+
+    <div class="field">
+      <label for="body">봐 줬으면 하는 점 <small class="inline">선택</small></label>
+      <textarea id="body" rows="6" maxlength="3000" placeholder="예: 첫 화면에서 무엇을 눌러야 할지 바로 알겠는지, 알림이 너무 자주 오지 않는지 봐 주세요."></textarea>
+    </div>
+
+    <p class="msg" id="msg" role="status"></p>
+    <div class="foot"><a class="btn" href="/pumasi/" id="cancelBtn">취소</a><button type="submit" class="btn primary" id="submitBtn">올리기</button></div>
+  </form>
+</main>
+<script type="module">
+const qs = new URLSearchParams(location.search);
+const editId = qs.get('id');
+const { session, me } = await DZ;
+if (!session || !me) location.replace(loginUrl());
+else {
+  $('page').hidden = false;
+  const form = $('form'), pics = [];
+  const URL_RE = /^https:\/\/[^\s]+$/;
+  const val = n => form.querySelector(`input[name=${n}]:checked`)?.value;
+  const plats = () => [...form.querySelectorAll('input[name=platform]:checked')].map(i => i.value);
+  const show = () => {
+    document.querySelectorAll('[data-for]').forEach(el => el.hidden = el.dataset.for !== val('ptype'));
+    // 출시로 바꿀 때 테스트 링크의 앱 이름으로 스토어 주소를 채워 줌
+    const m = /apps\/testing\/([\w.]+)/.exec($('join_url').value);
+    if (val('ptype') === 'release' && !$('store_url').value && m) $('store_url').value = 'https://play.google.com/store/apps/details?id=' + m[1];
+  };
+  form.querySelectorAll('input[name=ptype]').forEach(r => r.onchange = show);
+  // 품앗이 안내: 그룹 이메일↔주소 자동 변환, 참여 링크 모양 확인 (2026-12-08)
+  const gName = v => (/^([\w.-]+)@googlegroups\.com$/i.exec(v) || /^([a-z0-9][\w.-]*)$/i.exec(v) || /^(?:https?:\/\/)?groups\.google\.com\/(?:u\/\d+\/)?g\/([\w.-]+)/i.exec(v) || [])[1];
+  const checkGroup = () => {
+    const v = $('group_url').value.trim(), n = gName(v);
+    $('okGroup').hidden = !n; $('copyGroup').disabled = !n; $('copyGroup').dataset.mail = n ? `${n}@googlegroups.com` : ''; $('gMail').textContent = n ? `${n}@googlegroups.com` : '1단계 칸을 채우면 여기에 나와요'; $('copyBox').classList.toggle('on', !!n);
+    say($('gMsg'), !v ? '' : n ? `맞게 넣었어요. 그룹 이메일은 ${n}@googlegroups.com 이에요. 다음 단계로 가세요.` : '그룹 이메일(…@googlegroups.com)이나 그룹 주소(https://groups.google.com/g/…)를 넣어 주세요.', !!n);
+  };
+  const checkJoin = () => {
+    const v = $('join_url').value.trim(), android = plats().includes('android');
+    const ok = android ? /^https:\/\/play\.google\.com\/apps\/(internaltest|testing)\/[\w.]+/.test(v) : /^https:\/\/\S+$/.test(v);
+    $('okJoin').hidden = !ok;
+    say($('jMsg'), !v || ok ? '' : android && /store\/apps\/details/.test(v) ? '이건 스토어 주소예요. 테스터 탭의 \'웹에서 참여\' 링크 복사로 나온 주소를 넣어 주세요.'
+      : android && /groups\.google/.test(v) ? '이건 그룹 주소예요. 1번 칸에 넣고, 여기는 테스트 참여 링크를 넣어 주세요.' : '주소가 맞는지 다시 확인해 주세요.');
+  };
+  const platformUI = () => {
+    const android = plats().includes('android');
+    document.querySelectorAll('[data-android]').forEach(el => el.hidden = !android);
+    $('stepJoinNo').textContent = android ? '3' : '1';
+    $('joinHelp').innerHTML = android ? '복사했으면 아래 칸을 누르고 <code>Ctrl + V</code> 하세요.'
+      : plats().includes('ios') ? 'TestFlight에서 만든 <strong>공개 링크</strong>(https://testflight.apple.com/join/…)를 넣어 주세요.' : '테스터가 바로 써 볼 수 있는 웹 주소를 넣어 주세요.';
+    checkJoin();
+  };
+  $('group_url').addEventListener('input', checkGroup); $('group_url').addEventListener('blur', checkGroup);
+  $('join_url').addEventListener('input', checkJoin);
+  form.querySelectorAll('input[name=platform]').forEach(r => r.addEventListener('change', platformUI));
+  $('copyGroup').onclick = async () => { const m = $('copyGroup').dataset.mail; try { await navigator.clipboard.writeText(m); $('copyGroup').textContent = '복사됨 ✓'; $('copyMsg').textContent = '복사했어요. 아래 4번에서 이메일 주소 칸에 Ctrl + V 하세요.'; } catch { $('copyMsg').textContent = '이메일을 직접 드래그해서 복사해 주세요.'; } };
+
+  let drawPics = () => {
+    $('pics').innerHTML = pics.map((u, i) => `<figure><img src="${esc(u)}" alt=""><button type="button" data-del="${i}" aria-label="빼기">×</button>${i === 0 ? '<figcaption>대표</figcaption>' : ''}</figure>`).join('');
+    $('pics').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { pics.splice(+b.dataset.del, 1); drawPics(); });
+  };
+  $('imgFile').onchange = async e => {
+    const files = [...e.target.files].slice(0, 5 - pics.length);
+    e.target.value = '';
+    for (const f of files) {
+      try {
+        say($('imgMsg'), '올리는 중…');
+        const blob = await toWebp(f, 1600);
+        const path = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
+        const up = await sb.storage.from('post-images').upload(path, blob, { contentType: 'image/webp' });
+        if (up.error) throw up.error;
+        pics.push(sb.storage.from('post-images').getPublicUrl(path).data.publicUrl);
+        drawPics(); say($('imgMsg'), '');
+      } catch (err) { say($('imgMsg'), errText(err, '사진을 올리지 못했습니다.')); }
+    }
+  };
+
+  // 두 번째 앱부터는 3번 이상 도와야 함 (DB도 같은 규칙으로 막음)
+  if (!editId) {
+    const [{ count }, { data: st }] = await Promise.all([
+      sb.from('dz_posts').select('id', { count: 'exact', head: true }).eq('board', 'pumasi').eq('user_id', me.id).eq('author_deleted', false),
+      sb.rpc('dz_pm_stats', { uid: me.id })]);
+    const given = st?.[0]?.given ?? 0;
+    if (count > 0 && given < 3 && me.role !== 'admin') {
+      $('gate').hidden = false;
+      $('gate').innerHTML = `두 번째 앱부터는 다른 회원의 앱을 3번 이상 도와야 올릴 수 있어요. 지금 <b>${given}번</b> 도왔어요. <a href="/pumasi/">도울 앱 보러 가기</a>`;
+      $('submitBtn').disabled = true;
+    }
+  }
+
+  if (editId) {
+    const { data: p } = await sb.from('dz_posts').select('*').eq('id', editId).maybeSingle();
+    if (!p || p.board !== 'pumasi' || !(me.myIds.includes(p.user_id) || me.role === 'admin')) {
+      $('gate').hidden = false; $('gate').textContent = '고칠 수 없는 글입니다.'; form.hidden = true;
+    } else {
+      const f = p.fields || {};
+      $('pgTitle').textContent = '내 앱 정보 고치기'; $('submitBtn').textContent = '고치기'; $('cancelBtn').href = `/p/?id=${p.id}`;
+      form.querySelector(`input[name=ptype][value=${p.ptype}]`).checked = true;
+      form.querySelector(`input[name=kind][value=${p.kind}]`).checked = true;
+      form.querySelectorAll('input[name=platform]').forEach(i => i.checked = (f.platforms || [f.platform || 'android']).includes(i.value));
+      $('title').value = p.title; $('intro').value = f.intro || ''; $('body').value = p.body || '';
+      ['join_url', 'group_url', 'store_url', 'site_url'].forEach(k => $(k).value = f[k] || '');
+      if (gName(f.group_url || '')) $('group_url').value = gName(f.group_url) + '@googlegroups.com';
+      $('goal').value = f.goal || 20;
+      pics.push(...(p.images || [])); drawPics();
+    }
+  }
+  // 새 글은 쓰는 내용을 이 기기에 저장해 두고, 다른 곳에 다녀와도 그대로 채움
+  const DRAFT = 'pmDraft', ids = ['title', 'intro', 'join_url', 'group_url', 'goal', 'store_url', 'site_url', 'body'];
+  if (!editId) {
+    const dr = JSON.parse(localStorage[DRAFT] || 'null');
+    if (dr) {
+      ids.forEach(k => { if (dr[k] != null) $(k).value = dr[k]; });
+      ['ptype', 'kind'].forEach(n => dr[n] && (form.querySelector(`input[name=${n}][value=${dr[n]}]`) || {}).click?.());
+      if (dr.plats) form.querySelectorAll('input[name=platform]').forEach(i => i.checked = dr.plats.includes(i.value));
+      pics.push(...(dr.pics || [])); drawPics();
+    }
+    const save = () => { const d = { pics: [...pics] }; ids.forEach(k => d[k] = $(k).value); ['ptype', 'kind'].forEach(n => d[n] = val(n)); d.plats = plats(); localStorage[DRAFT] = JSON.stringify(d); };
+    form.addEventListener('input', save); form.addEventListener('change', save);
+    const draw0 = drawPics; drawPics = () => { draw0(); save(); };
+  }
+  if (!editId && qs.get('t') === 'release') form.querySelector('input[name=ptype][value=release]').click();
+  show(); checkGroup(); platformUI();
+
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const ptype = val('ptype'), goal = Math.round(+$('goal').value || 20);
+    const fields = { platform: plats()[0], platforms: plats(), intro: $('intro').value.trim() };
+    const t = k => $(k).value.trim();
+    if (ptype === 'test') { fields.join_url = t('join_url'); fields.goal = String(goal); if (t('group_url')) fields.group_url = gName(t('group_url')) ? `https://groups.google.com/g/${gName(t('group_url'))}` : t('group_url'); }
+    if (t('store_url')) fields.store_url = t('store_url');
+    if (t('site_url')) fields.site_url = t('site_url');
+    const problem = !fields.platforms.length ? '어디서 돌아가는지 하나 이상 골라 주세요.'
+      : $('title').value.trim().length < 2 ? '앱 이름을 적어 주세요.'
+      : fields.intro.length < 2 ? '한 줄 소개를 적어 주세요.'
+      : !pics.length ? '아이콘이나 스크린샷을 1장 이상 올려 주세요.'
+      : ptype === 'test' && !URL_RE.test(fields.join_url) ? '테스트 참여 링크를 https:// 로 시작하게 넣어 주세요.'
+      : ptype === 'test' && (goal < 12 || goal > 100) ? '목표 인원은 12명에서 100명 사이로 정해 주세요.'
+      : ptype === 'test' && fields.platforms.includes('android') && !fields.group_url ? '구글 그룹 주소를 넣어 주세요. 그룹이 있어야 테스터가 누르기만 하고 참여할 수 있어요.'
+      : fields.group_url && !gName(fields.group_url) ? '그룹 이메일(…@googlegroups.com)을 넣어 주세요.'
+      : fields.site_url && !URL_RE.test(fields.site_url) ? '대표 사이트는 https:// 로 시작해야 해요.'
+      : ptype === 'release' && !URL_RE.test(fields.store_url || fields.site_url || '') ? '받기 링크나 대표 사이트 중 하나는 넣어 주세요.' : '';
+    if (problem) return say($('msg'), problem);
+    const d = { board: 'pumasi', ptype, kind: val('kind'), title: $('title').value.trim(), body: $('body').value.trim(), fields, images: pics };
+    $('submitBtn').disabled = true; say($('msg'), '');
+    try {
+      let id = editId;
+      if (editId) {
+        const { board, ...patch } = d;
+        const { error } = await sb.from('dz_posts').update(patch).eq('id', editId);
+        if (error) throw error;
+      } else {
+        const { data, error } = await sb.from('dz_posts').insert({ ...d, user_id: me.as?.id || me.id }).select('id').single();
+        if (error) throw error;
+        id = data.id;
+      }
+      localStorage.removeItem('pmDraft');
+      location.href = `/p/?id=${id}`;
+    } catch (err) { say($('msg'), errText(err, '올리지 못했습니다. 잠시 뒤에 다시 시도해 주세요.')); $('submitBtn').disabled = false; }
+  };
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>

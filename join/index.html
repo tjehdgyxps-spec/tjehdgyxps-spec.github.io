@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko" data-c="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가입하기 - 디엘존</title>
+<meta name="description" content="디엘존 가입 절차">
+<meta name="robots" content="noindex"><link rel="alternate" type="application/rss+xml" title="디엘존 새 글" href="/rss.xml">
+<meta property="og:site_name" content="디엘존 DLZONE">
+<meta property="og:title" content="가입하기 - 디엘존">
+<meta property="og:description" content="디엘존 가입 절차">
+<meta property="og:url" content="https://dlnet.kr/join/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dlnet.kr/icon-512.png">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2">
+<link rel="stylesheet" href="/style.css?v=83d571b7">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="/config.js?v=d66dd28d"></script>
+<script defer src="/dz.js?v=ecc1f7ab"></script>
+</head>
+<body data-tab="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/" aria-label="디엘존 첫 화면"><img class="logo-img" src="/logo.png" width="32" height="32" alt=""><span class="logo-lw"><b class="logo-word">DLZONE</b><small>개발자 품앗이</small></span></a>
+    <form class="hd-search" action="/search/" role="search">
+      <input name="q" type="search" placeholder="글 검색" aria-label="검색어">
+      <button type="submit" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div class="hd-user" id="hdUser"></div>
+    <a class="hd-write" href="/write/">글쓰기</a>
+  </div>
+  <div class="gnav"><nav class="gnav-in" aria-label="게시판"><a href="/">홈</a><a href="/pumasi/">앱 체험 품앗이</a><a href="/promo/">내 앱 홍보</a><a href="/free/">자유게시판</a></nav></div>
+</header>
+<div class="shell">
+  <div id="main">
+<main class="wrap narrow">
+  <div class="pg-head">
+    <h1 class="pg-title" id="title">가입하기</h1>
+    <p class="lead" id="lead">디엘존에서 쓸 닉네임을 정하고, 약관을 확인해 주세요.</p>
+  </div>
+
+  <div id="needLogin" hidden>
+    <p class="notice-box">가입하려면 먼저 카카오·네이버·구글·애플 계정으로 로그인해 주세요.</p>
+    <p style="margin-top:16px"><a class="btn lg primary" id="toLogin" href="/login/">로그인하러 가기</a></p>
+  </div>
+
+  <form id="form" hidden novalidate>
+    <div class="field">
+      <label for="nick">닉네임</label>
+      <input type="text" id="nick" maxlength="12" autocomplete="off" spellcheck="false" placeholder="2~12자 한글·영문·숫자">
+      <small>바꾼 뒤에는 30일 동안 다시 바꿀 수 없습니다. 운영진을 떠올리게 하는 이름은 쓸 수 없습니다.</small>
+      <p class="msg" id="nickMsg" role="status"></p>
+    </div>
+
+    <div class="field">
+      <span class="label">약관 동의</span>
+      <ul class="agree">
+        <li><label class="check"><input type="checkbox" id="all"> <b>아래 내용에 모두 동의합니다</b></label></li>
+        <li><label class="check"><input type="checkbox" class="req-box" id="age14"> <span><span class="req">[필수]</span> 만 14세 이상입니다.</span></label>
+          <p class="fine">만 14세 미만은 보호자 동의 절차가 필요해서 가입을 받지 않습니다.</p></li>
+        <li><label class="check"><input type="checkbox" class="req-box" id="terms"> <span><span class="req">[필수]</span> 이용약관과 운영정책에 동의합니다.</span></label>
+          <p class="fine" style="margin-left:24px"><a href="/terms/" target="_blank">이용약관 보기</a><a href="/policy/" target="_blank">운영정책 보기</a></p></li>
+        <li><label class="check"><input type="checkbox" class="req-box" id="privacy"> <span><span class="req">[필수]</span> 개인정보 수집·이용에 동의합니다.</span></label>
+          <details open>
+            <summary>수집 항목과 보유 기간</summary>
+            <table class="tbl">
+              <thead><tr><th>항목</th><th>목적</th><th>보유 기간</th></tr></thead>
+              <tbody>
+                <tr><td>회원 고유번호, 닉네임</td><td>회원 확인, 커뮤니티 이용</td><td>탈퇴할 때까지</td></tr>
+                <tr><td>이메일 (구글·애플 로그인만)</td><td>계정 확인, 중요한 안내</td><td>탈퇴할 때까지</td></tr>
+                <tr><td>접속 IP, 접속 시각, 브라우저 정보</td><td>부정 이용 방지, 보안</td><td>최대 1년</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">동의하지 않을 수 있지만, 필수 항목에 동의하지 않으면 가입할 수 없습니다. 자세한 내용은 <a href="/privacy/" target="_blank">개인정보처리방침</a>에 있습니다.</p>
+          </details></li>
+        <li id="photoRow" hidden><label class="check"><input type="checkbox" id="photo"> <span><span class="opt">[선택]</span> 로그인한 계정의 프로필 사진을 디엘존 프로필 사진으로 씁니다.</span></label>
+          <div class="photo-pick" style="margin:8px 0 0 24px"><img id="photoPrev" class="av" width="40" height="40" alt="" referrerpolicy="no-referrer"><span class="fine" style="margin:0">동의하지 않아도 가입할 수 있고, 나중에 내 정보에서 바꿀 수 있습니다.</span></div></li>
+      </ul>
+    </div>
+
+    <button type="submit" class="btn lg primary" id="submit" style="width:100%" disabled>가입 마치기</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</main>
+<script type="module">
+const next = safeNext(new URLSearchParams(location.search).get('next'));
+const { session, me } = await DZ;
+if (!session || !me) {
+  $('needLogin').hidden = false;
+  $('toLogin').href = loginUrl(next);
+} else if (!me.needs_join) {
+  location.replace(next);
+} else {
+  const form = $('form'), nick = $('nick'), boxes = [...document.querySelectorAll('.req-box')];
+  form.hidden = false;
+  if (me.nickname) {  // 예전에 가입한 회원: 바뀐 약관에만 다시 동의
+    $('title').textContent = '약관 다시 동의';
+    $('lead').textContent = '디엘존으로 바뀌면서 약관이 새로 생겼습니다. 확인하고 동의해 주세요. 닉네임은 그대로 두거나 바꿀 수 있습니다.';
+    nick.value = me.nickname;
+  }
+  // 로그인한 계정의 사진 (카카오는 http 주소로 줄 때가 있어 https 로 바꿈)
+  const meta = session.user.user_metadata || {};
+  const social = (meta.avatar_url || meta.picture || '').replace(/^http:\/\//, 'https://');
+  if (social) { $('photoRow').hidden = false; $('photoPrev').src = social; $('photo').checked = !!me.photo_consent; }
+  // 네이버로 처음 가입: 네이버 별명을 닉네임 칸에 미리 채움 (쓸 수 있는 글자만, 12자까지)
+  const naverNick = session.user.app_metadata?.provider === 'custom:naver' && !me.nickname
+    ? String(meta.nickname || meta.name || meta.preferred_username || '').replace(/[^가-힣a-zA-Z0-9]/g, '').slice(0, 12) : '';
+  if (naverNick) { nick.value = naverNick; setTimeout(() => nick.dispatchEvent(new Event('input')), 0); }
+
+  let nickState = me.nickname ? 'ok' : 'format', timer;
+  const NICK_MSG = {
+    format: '2~12자 한글·영문·숫자로 정해 주세요.',
+    reserved: '운영진을 떠올리게 하는 이름이거나 쓸 수 없는 단어가 들어 있습니다.',
+    taken: '이미 다른 회원이 쓰는 닉네임입니다.',
+    held: '최근까지 다른 회원이 쓰던 닉네임이라 지금은 쓸 수 없습니다.',
+    ok: '쓸 수 있는 닉네임입니다.',
+  };
+  const sync = () => {
+    $('all').checked = boxes.every(b => b.checked) && (!social || $('photo').checked);
+    $('submit').disabled = !(boxes.every(b => b.checked) && nickState === 'ok');
+  };
+  nick.addEventListener('input', () => {
+    clearTimeout(timer);
+    const v = nick.value.trim();
+    if (me.nickname && v === me.nickname) { nickState = 'ok'; say($('nickMsg'), ''); sync(); return; }
+    nickState = /^[가-힣a-zA-Z0-9]{2,12}$/.test(v) ? 'checking' : 'format';
+    say($('nickMsg'), v && nickState === 'format' ? NICK_MSG.format : '');
+    sync();
+    if (nickState !== 'checking') return;
+    timer = setTimeout(async () => {
+      const { data, error } = await sb.rpc('dz_nick_check', { n: v });
+      if (nick.value.trim() !== v) return;
+      nickState = error ? 'format' : data;
+      say($('nickMsg'), error ? '확인하지 못했습니다. 잠시 뒤에 다시 입력해 주세요.' : NICK_MSG[data], data === 'ok');
+      sync();
+    }, 350);
+  });
+  $('all').addEventListener('change', e => {
+    boxes.forEach(b => b.checked = e.target.checked);
+    if (social) $('photo').checked = e.target.checked;
+    sync();
+  });
+  [...boxes, $('photo')].forEach(b => b.addEventListener('change', sync));
+  sync();
+  nick.focus();
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('submit').disabled) return;
+    $('submit').disabled = true;
+    say($('msg'), '');
+    const usePhoto = !!social && $('photo').checked;
+    const { error } = await sb.rpc('dz_join', {
+      p_nick: nick.value.trim(), p_age14: $('age14').checked, p_terms: me.terms_version,
+      p_photo: usePhoto, p_avatar: usePhoto ? social : null,
+    });
+    if (error) { say($('msg'), errText(error)); $('submit').disabled = false; return; }
+    location.replace(next);
+  });
+}
+</script>
+
+  </div>
+</div>
+<footer class="ft">
+  <div class="ft-in">
+    <nav class="ft-links" aria-label="사이트 정보">
+      <a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a><a href="/policy/">운영정책</a>
+      <a href="/report/">권리 침해 신고</a><a href="/youth/">청소년보호정책</a><a href="/suggest/">건의</a>
+    </nav>
+    <p>디엘존 DLZONE · 앱·게임 개발자 품앗이 커뮤니티 · 운영: 어라운드(AROUND) · 사업자등록번호 767-18-01655 · 문의 dlzone.kr@gmail.com</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="빠른 메뉴">
+  <a href="/">홈</a><a href="/pumasi/">앱 체험</a><a href="/promo/">홍보</a><a class="tb-write" href="/write/">글쓰기</a>
+  <a href="/notifications/">알림<i id="tbUnread"></i></a><a href="/settings/">내 정보</a>
+</nav>
+</body>
+</html>
