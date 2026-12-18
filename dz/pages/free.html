@@ -1,0 +1,15 @@
+<!-- title: 자유게시판 | desc: 앱·게임 만드는 사람들의 노하우, AI 소식, 작품, 질문, 잡담 | tab: free | js: board -->
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">자유게시판</h1><p class="lead">노하우, AI 소식, 공모전, 작품, 질문, 잡담까지 모두 여기에 모입니다. 말머리를 눌러 골라 보세요.</p></div>
+    <a class="btn primary" href="/write/?board=free">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'free', cards: false, empty: '아직 글이 없어요. 첫 글을 남겨 주세요.', filters: [{ key: 'ptype', label: '말머리', options: FREE }] });
+</script>

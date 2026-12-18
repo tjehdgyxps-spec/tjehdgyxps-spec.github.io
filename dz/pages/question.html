@@ -1,0 +1,16 @@
+<!-- title: 질문 | desc: AI 질문, AI 사용법 질문, 프롬프트 질문, 바이브코딩 질문 | tab: question | js: board | noindex -->
+<script>location.replace('/free/?ptype=ask')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">질문</h1><p class="lead">막힌 것을 물어보세요. 답변이 채택되면 해결됨으로 바뀝니다.</p></div>
+    <a class="btn primary" href="/write/?board=question">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'question', cards: false, empty: '아직 올라온 질문이 없습니다.', filters: [{ key: 'solved', label: '상태', options: { no: '답 기다림', yes: '해결됨' } }, { key: 'kind', label: '종류', options: KIND }] });
+</script>

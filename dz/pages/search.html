@@ -1,0 +1,40 @@
+<!-- title: 검색 | desc: 디엘존 검색 | noindex | js: board -->
+<main class="wrap">
+  <div class="b-head"><div><h1 class="pg-title" id="sTitle">검색</h1><p class="lead" id="sLead">찾고 싶은 창작물, 도구, 프롬프트를 입력해 주세요.</p></div></div>
+  <form class="s-form" action="/search/" role="search">
+    <input class="input" name="q" id="sq" type="search" maxlength="50" placeholder="예: Suno 가사, 바이브코딩 게임, 미드저니 인물" aria-label="검색어">
+    <select class="input" name="b" id="sb" aria-label="게시판"><option value="">전체 게시판</option><option value="creation">AI 창작물</option><option value="tool">AI 도구</option><option value="knowhow">프롬프트/노하우</option><option value="question">질문</option></select>
+    <button class="btn primary" type="submit">검색</button>
+  </form>
+  <section class="hsec" id="toolHit" hidden><h2 class="hsec-title">도구</h2><ul class="tool-list" id="tools"></ul></section>
+  <section class="hsec"><h2 class="hsec-title" id="postHitTitle" hidden>글</h2><ul class="list rows2" id="posts"></ul></section>
+</main>
+<script type="module">
+const qs = new URLSearchParams(location.search);
+const q = (qs.get('q') || '').trim().slice(0, 50), b = qs.get('b') || '';
+$('sq').value = q; $('sb').value = b;
+document.querySelector('.hd-search input').value = q;
+if (q) {
+  document.title = `${q} 검색 - 디엘존`;
+  $('sTitle').textContent = `‘${q}’ 검색 결과`;
+  $('posts').innerHTML = skeleton(6);
+  const { me } = await DZ;
+  // PostgREST 검색어 안의 특수문자는 지움 (쉼표·괄호가 조건 문법과 겹침)
+  const safe = q.replace(/[%_,()*\\:."']/g, ' ').trim();
+  const words = safe.split(/\s+/).filter(Boolean).slice(0, 4);
+  const norm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+  const { data: tools } = await sb.from('dz_tools').select('slug,name,name_ko,aliases,category').eq('active', true);
+  const hitTools = (tools || []).filter(t => words.some(w => [t.name, t.name_ko, t.slug, ...(t.aliases || [])].some(x => norm(x).includes(norm(w)))));
+  $('toolHit').hidden = !hitTools.length;
+  $('tools').innerHTML = hitTools.map(t => `<li><a href="/tool/${esc(t.slug)}/">${esc(t.name)}</a><span>${esc(TOOL_CAT[t.category])}</span></li>`).join('');
+  let query = sb.from('dz_posts').select(LIST_COLS).eq('author_deleted', false).in('board', b ? [b] : ['creation', 'tool', 'knowhow', 'question', 'notice']);
+  for (const w of words) query = query.or(`title.ilike.%${w}%,summary.ilike.%${w}%,body.ilike.%${w}%`);
+  if (me?.hide_ai) query = query.eq('by_ai', false);
+  const { data, error } = words.length ? await query.order('vote_count', { ascending: false }).order('id', { ascending: false }).limit(60) : { data: [] };
+  $('postHitTitle').hidden = false;
+  $('postHitTitle').textContent = `글 ${data?.length || 0}개${(data?.length || 0) >= 60 ? '+' : ''}`;
+  $('sLead').textContent = error ? '검색하지 못했습니다. 잠시 뒤에 다시 해 주세요.' : '제목·한 줄 소개·본문에서 찾았습니다. 추천이 많은 글부터 보여 줍니다.';
+  $('posts').innerHTML = data?.length ? ROW_HEAD + data.map(p => rowHtml(p, false)).join('')
+    : `<li class="empty" style="display:block">‘${esc(q)}’에 맞는 글이 없습니다. 다른 낱말로 찾아보거나 <a href="/write/?board=question">질문</a>을 남겨 보세요.</li>`;
+} else $('sq').focus();
+</script>

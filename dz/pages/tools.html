@@ -1,0 +1,16 @@
+<!-- title: AI 도구 | desc: AI 도구 소식, AI 도구 리뷰, 챗GPT, 클로드, 미드저니, Suno, Cursor | tab: tool | js: board | noindex -->
+<script>location.replace('/free/?ptype=news')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">AI 도구</h1><p class="lead">AI를 더 싸고 편하게 쓰는 소식과 직접 써 본 리뷰입니다. 공모전은 <a href="/contest/">공모전</a>에 따로 모읍니다.</p></div>
+    <a class="btn primary" href="/write/?board=tool">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'tool', notPtype: 'contest', cards: false, empty: '아직 올라온 소식이나 리뷰가 없습니다.', filters: [{ key: 'ptype', label: '유형', options: { news: '소식', review: '리뷰' } }, { key: 'cat', label: '분류', options: TOOL_CAT }] });
+</script>

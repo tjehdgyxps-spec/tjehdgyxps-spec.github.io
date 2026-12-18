@@ -1,0 +1,16 @@
+<!-- title: AI 창작물 | desc: AI 창작물, AI 게임, AI 웹앱, AI 이미지, AI 영상, AI 음악, 바이브코딩 결과물 | tab: creation | js: board | noindex -->
+<script>location.replace('/free/?ptype=show')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">AI 창작물</h1><p class="lead">AI로 만든 게임, 웹·앱, 소프트웨어, 이미지, 영상, 음악, 글을 모아 봅니다.</p></div>
+    <a class="btn primary" href="/write/?board=creation">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'creation', cards: true, empty: '아직 올라온 창작물이 없습니다. 첫 작품을 올려 주세요.', filters: [{ key: 'kind', label: '종류', options: Object.fromEntries(Object.entries(KIND).filter(([k]) => k !== 'common')) }, { key: 'status', label: '상태', options: { done: '완성', wip: '개발중' } }] });
+</script>

@@ -1,0 +1,45 @@
+<!-- title: 로그인 | desc: 카카오·네이버·구글·애플 계정으로 디엘존에 로그인합니다. | noindex -->
+<main class="wrap narrow">
+  <div class="pg-head">
+    <h1 class="pg-title">로그인</h1>
+    <p class="lead">카카오·네이버·구글·애플 계정으로 로그인합니다. 디엘존은 비밀번호를 따로 받지 않습니다.</p>
+  </div>
+  <div class="oauth">
+    <button type="button" class="oauth-btn kakao" data-p="kakao">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#000" d="M9 1.5C4.58 1.5 1 4.3 1 7.74c0 2.2 1.47 4.13 3.68 5.23l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.21.02.42.03.64.03 4.42 0 8-2.8 8-6.25S13.42 1.5 9 1.5z"/></svg>
+      카카오로 로그인
+    </button>
+    <button type="button" class="oauth-btn naver" data-p="custom:naver">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M10.85 8.56 4.97 0H0v16h5.15V7.44L11.03 16H16V0h-5.15z"/></svg>
+      네이버로 로그인
+    </button>
+    <button type="button" class="oauth-btn google" data-p="google">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      구글로 로그인
+    </button>
+    <button type="button" class="oauth-btn apple" data-p="apple">
+      <svg width="16" height="18" viewBox="0 0 814 1000" aria-hidden="true"><path fill="#fff" d="M788 341c-6 4-108 62-108 190 0 148 130 200 134 202-1 3-21 72-69 142-43 62-88 124-156 124s-86-40-165-40c-77 0-104 41-166 41s-106-57-156-128C44 789 0 671 0 558 0 378 117 283 232 283c61 0 112 40 150 40 37 0 94-42 163-42 26 0 120 2 182 92zM555 151c28-34 49-81 49-127 0-7-1-13-2-18-46 2-102 31-135 70-26 30-51 77-51 124 0 7 1 14 2 17 3 1 8 1 13 1 42 0 94-28 124-67z"/></svg>
+      Apple로 로그인
+    </button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="notice-box">처음 로그인하면 닉네임을 정하고 약관에 동의하는 가입 절차가 이어집니다.</div>
+  <div class="notice-box">로그인하지 않아도 디엘존의 모든 글을 볼 수 있습니다. 글·댓글·추천에만 로그인이 필요합니다.</div>
+</main>
+<script type="module">
+const next = safeNext(new URLSearchParams(location.search).get('next'));
+const { session, me } = await DZ;
+if (session && me && !me.needs_join) location.replace(next);
+else if (session) location.replace('/join/?next=' + encodeURIComponent(next));
+document.querySelectorAll('.oauth-btn').forEach(b => b.onclick = async () => {
+  if (!sb) { say($('msg'), '로그인을 준비하고 있습니다. 잠시 뒤에 다시 시도해 주세요.'); return; }
+  b.disabled = true;
+  // 카카오는 닉네임·사진만 요청 (이메일은 받지 않음)
+  const extra = b.dataset.p === 'kakao' ? { scopes: 'profile_nickname profile_image' } : {};
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: b.dataset.p,
+    options: { redirectTo: `${location.origin}/join/?next=${encodeURIComponent(next)}`, ...extra },
+  });
+  if (error) { b.disabled = false; say($('msg'), '로그인을 시작하지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'); }
+});
+</script>
