@@ -1,0 +1,16 @@
+<!-- title: 공지사항 | desc: 디엘존 공지사항 | tab: notice | js: board | noindex -->
+<script>location.replace('/free/?ptype=notice')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">공지사항</h1><p class="lead">디엘존 운영 소식과 규칙입니다.</p></div>
+    
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'notice', cards: false, empty: '아직 공지가 없습니다.', filters: [] });
+</script>

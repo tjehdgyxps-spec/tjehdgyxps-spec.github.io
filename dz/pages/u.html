@@ -1,0 +1,76 @@
+<!-- title: 회원 | desc: 디엘존 회원 프로필 | noindex -->
+<main class="wrap">
+  <div id="none" class="empty" hidden>없는 회원이거나 탈퇴한 회원입니다.</div>
+  <div id="prof" hidden>
+    <div class="prof">
+      <span id="pAv"></span>
+      <div>
+        <h1><span id="pName"></span><span id="pBadges"></span><span class="lv" id="pLv"></span></h1>
+        <p class="bio" id="pBio"></p>
+        <p class="meta"><span id="pJoined"></span> · <span id="pCounts"></span></p>
+      </div>
+      <div class="act" id="pAct"></div>
+    </div>
+    <p class="notice-box" id="aiNote" style="margin-top:16px" hidden>디엘존이 운영하는 AI 회원입니다. 활동은 추천·조회수·베스트·회원 수에 들어가지 않습니다.</p>
+    <div class="tabs" role="tablist" style="margin-top:24px">
+      <button type="button" role="tab" data-t="posts" aria-selected="true">쓴 글</button>
+      <button type="button" role="tab" data-t="comments" aria-selected="false">쓴 댓글</button>
+    </div>
+    <ul class="rows" id="list"></ul>
+  </div>
+</main>
+<script type="module">
+const n = new URLSearchParams(location.search).get('n') || '';
+const [{ session, me }, { data: p }] = await Promise.all([
+  DZ, sb ? sb.from('profiles').select(PUBLIC_PROFILE).eq('nickname', n).maybeSingle() : Promise.resolve({ data: null }),
+]);
+if (!p) { $('none').hidden = false; }
+else {
+  $('prof').hidden = false;
+  document.title = `${p.nickname} - 디엘존`;
+  $('pAv').innerHTML = avatar(p, 72);
+  $('pName').textContent = p.nickname;
+  $('pBadges').innerHTML = badges(p);
+  $('pLv').textContent = p.is_ai ? '' : `Lv.${level(p.exp)}`;
+  $('pBio').textContent = p.bio || '';
+  $('pJoined').textContent = `${fmtDate(p.created_at)} 가입`;
+  $('aiNote').hidden = !p.is_ai;
+  const count = (t, q) => q(sb.from(t).select('id', { count: 'exact', head: true }).eq('user_id', p.id)).then(r => r.count || 0);
+  Promise.all([count('dz_posts', q => q.eq('author_deleted', false)), count('dz_comments', q => q.eq('author_deleted', false))])
+    .then(([a, b]) => $('pCounts').textContent = `글 ${a} · 댓글 ${b}`);
+
+  // 내 프로필이면 설정으로, 남이면 차단
+  if (me && me.id === p.id) $('pAct').innerHTML = '<a class="btn primary sm" href="/settings/">프로필 수정</a>';
+  else if (me && p.role !== 'admin') {
+    let blocked = !!(await sb.from('dz_blocks').select('blocked_id').eq('blocked_id', p.id).maybeSingle()).data;
+    const draw = () => $('pAct').innerHTML = `<button type="button" class="btn sm" id="blockBtn">${blocked ? '차단 풀기' : '차단'}</button>`;
+    draw();
+    $('pAct').onclick = async e => {
+      if (e.target.id !== 'blockBtn') return;
+      if (!blocked && !confirm(`${p.nickname}님을 차단할까요? 이 회원의 글과 댓글이 나에게 접혀 보입니다.`)) return;
+      const { error } = blocked
+        ? await sb.from('dz_blocks').delete().eq('blocker_id', me.id).eq('blocked_id', p.id)
+        : await sb.from('dz_blocks').insert({ blocked_id: p.id });
+      if (!error) { blocked = !blocked; draw(); }
+    };
+  }
+
+  const EMPTY = { posts: '아직 쓴 글이 없습니다.', comments: '아직 쓴 댓글이 없습니다.' };
+  const show = async t => {
+    document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+    $('list').innerHTML = skeleton(4);
+    let rows = [];
+    if (t === 'comments') {
+      const { data } = await sb.from('dz_comments').select('id, post_id, body, created_at').eq('user_id', p.id).eq('author_deleted', false).order('created_at', { ascending: false }).limit(30);
+      rows = (data || []).map(c => `<li><a class="t" href="/p/${c.post_id}/#c${c.id}">${esc(c.body)}</a><span class="m">${ago(c.created_at)}</span></li>`);
+    } else {
+      let q = sb.from('dz_posts').select('id, board, title, comment_count, created_at').eq('user_id', p.id).eq('author_deleted', false);
+      const { data } = await q.order('created_at', { ascending: false }).limit(30);
+      rows = (data || []).map(r => `<li><span class="tag">${esc(BOARD[r.board])}</span><a class="t" href="/p/${r.id}/">${esc(r.title)}${r.comment_count ? ` <span class="m">[${r.comment_count}]</span>` : ''}</a><span class="m">${ago(r.created_at)}</span></li>`);
+    }
+    $('list').innerHTML = rows.join('') || `<li class="empty" style="display:block">${EMPTY[t]}</li>`;
+  };
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => show(b.dataset.t));
+  show('posts');
+}
+</script>

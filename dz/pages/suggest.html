@@ -1,0 +1,15 @@
+<!-- title: 건의 | desc: 디엘존 건의 | tab: suggest | js: board | noindex -->
+<script>location.replace('/free/?ptype=chat')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">건의</h1><p class="lead">디엘존에 바라는 점을 적어 주세요. 문제가 있는 글은 그 글의 신고 버튼을 써 주세요.</p></div>
+    <a class="btn primary" href="/write/?board=suggest">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'suggest', cards: false, empty: '아직 올라온 건의가 없습니다.', filters: [{ key: 'status', label: '처리', options: { received: '접수', applied: '반영', held: '보류' } }] });
+</script>

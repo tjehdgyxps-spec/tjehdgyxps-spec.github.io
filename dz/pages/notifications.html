@@ -1,0 +1,49 @@
+<!-- title: 알림 | desc: 디엘존 알림 | noindex -->
+<main class="wrap narrow" id="page" hidden>
+  <div class="pg-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+    <div>
+      <h1 class="pg-title">알림</h1>
+      <p class="lead">최근 90일 동안의 알림입니다. 받을 알림은 <a href="/settings/#alarm">내 정보</a>에서 고를 수 있습니다.</p>
+    </div>
+    <button type="button" class="btn sm" id="readAll" hidden>모두 읽음</button>
+  </div>
+  <ul class="rows" id="list"></ul>
+</main>
+<script type="module">
+const { session } = await DZ;
+if (!session) location.replace(loginUrl());
+else {
+  $('page').hidden = false;
+  const LABEL = { comment: '댓글', reply: '답글', accepted: '채택', votes: '추천', report_result: '신고 결과', hidden: '임시 가림',
+    fix_request: '수정 요청', sanction: '이용 제한', appeal: '이의 제기', admin_report: '운영', notice: '공지', pumasi: '품앗이' };
+  const link = n => n.comment_id && n.post_id ? `/p/?id=${n.post_id}#c${n.comment_id}` : n.post_id ? `/p/?id=${n.post_id}` : null;
+  const draw = async () => {
+    if (!$('list').innerHTML) $('list').innerHTML = skeleton(5);
+    const { data } = await sb.from('dz_notifications').select('id, kind, post_id, comment_id, body, read_at, created_at')
+      .order('created_at', { ascending: false }).limit(100);
+    const list = data || [];
+    $('readAll').hidden = !list.some(n => !n.read_at);
+    $('list').innerHTML = list.map(n => {
+      const href = link(n);
+      const text = `<span class="tag">${esc(LABEL[n.kind] || '알림')}</span>${href ? `<a class="t" href="${href}" data-read="${n.id}">${esc(n.body)}</a>` : `<span class="t">${esc(n.body)}</span>`}`;
+      const canAppeal = ['hidden', 'report_result', 'fix_request'].includes(n.kind) && (n.post_id || n.comment_id) && Date.now() - new Date(n.created_at) < 7 * 864e5;
+      return `<li class="${n.read_at ? '' : 'unread'}">${text}${canAppeal ? `<button type="button" class="linkish" data-appeal="${n.comment_id || n.post_id}">이의 제기</button>` : ''}<span class="m">${ago(n.created_at)}</span></li>`;
+    }).join('') || '<li class="empty" style="display:block">새 알림이 없습니다.</li>';
+  };
+  // 이의 제기: 결과를 받은 날부터 7일 안에 한 번 (운영정책 9번)
+  $('list').addEventListener('click', async e => {
+    const ref = e.target.dataset.appeal; if (!ref) return;
+    const body = prompt('이의 제기 내용을 적어 주세요. 운영자가 다시 판단합니다. (10자 이상)', ''); if (body === null) return;
+    if (body.trim().length < 10) return alert('10자 이상 적어 주세요.');
+    const { error } = await sb.from('dz_appeals').insert({ ref_type: 'report', ref_id: +ref, body: body.trim() });
+    alert(error ? errText(error) : '이의 제기를 접수했습니다. 결과는 알림으로 알려 드립니다.');
+  });
+  $('list').onclick = e => { const id = e.target.closest('[data-read]')?.dataset.read; if (id) sb.from('dz_notifications').update({ read_at: new Date().toISOString() }).eq('id', id); };
+  $('readAll').onclick = async () => {
+    await sb.from('dz_notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
+    draw();
+    const b = document.querySelector('.hd-bell b'); if (b) b.remove();
+  };
+  draw();
+}
+</script>

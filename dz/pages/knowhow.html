@@ -1,0 +1,16 @@
+<!-- title: 프롬프트/노하우 | desc: 프롬프트 공유, AI 프롬프트, AI 활용 팁, 제작기, AI 주의사항 | tab: knowhow | js: board | noindex -->
+<script>location.replace('/free/?ptype=tip')</script>
+<main class="wrap" id="board">
+  <div class="b-head">
+    <div><h1 class="pg-title">프롬프트/노하우</h1><p class="lead">바로 따라 쓸 수 있는 프롬프트, 팁, 제작기, 주의할 점을 나눕니다.</p></div>
+    <a class="btn primary" href="/write/?board=knowhow">글쓰기</a>
+  </div>
+  <div class="filters"></div>
+  <div class="b-bar"><span class="total"></span><span class="sorts"></span></div>
+  {{AD}}
+  <ul class="list"></ul>
+  <nav class="pager" aria-label="쪽 이동"></nav>
+</main>
+<script type="module">
+boardPage({ board: 'knowhow', cards: false, empty: '아직 올라온 글이 없습니다.', filters: [{ key: 'ptype', label: '유형', options: { prompt: '프롬프트', tip: '팁', making: '제작기', caution: '주의' } }, { key: 'kind', label: '종류', options: KIND }] });
+</script>
